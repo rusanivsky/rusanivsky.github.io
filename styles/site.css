@@ -688,7 +688,9 @@ ul, ol { list-style: none; }
      name reads as a mourning frame. */
   border: var(--rule-w) solid var(--line);
   border-radius: 10px;
-  background: var(--surface);
+  /* At the top of the page only the outline; the fill comes in once the
+     page scrolls under it. */
+  background: transparent;
   transition: background-color 300ms var(--ease-out);
 }
 html.scrolled .bar .wordmark { background: color-mix(in srgb, var(--surface) 65%, transparent); }
