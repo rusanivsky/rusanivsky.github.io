@@ -709,7 +709,7 @@ html.scrolled .menu-btn { background: color-mix(in srgb, var(--paper) 65%, trans
   min-width: 4.75rem;
   height: 2rem;
   padding: 0 1rem;
-  border: var(--rule-w) solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border: var(--rule-w) solid var(--line);
   border-radius: 10px;
   background: var(--paper);
   color: var(--ink);
