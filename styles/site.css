@@ -662,8 +662,8 @@ ul, ol { list-style: none; }
    outline as the Menu button — floating on the page with no ground of its
    own. The bar keeps the old height (--bar-h), so nothing below it moves;
    the safe-area inset is added on top, so where a device draws under the
-   status bar the plate clears it. Once the page is scrolled both plates go
-   half clear (no blur), and the bar slips away while scrolling down and
+   status bar the plate clears it. The plate is centred. Once the page is
+   scrolled both plates let a third of the page through (no blur), and the bar slips away while scrolling down and
    comes back on the way up — the same rule as on wordandmusic.art. */
 :root { --bar-h: 3.5rem; }
 .bar {
@@ -672,24 +672,27 @@ ul, ol { list-style: none; }
   z-index: 20;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   height: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
   padding: env(safe-area-inset-top, 0px) var(--pad) 0;
   background: transparent;
   pointer-events: none;
   transition: transform 700ms cubic-bezier(.4, 0, .2, 1), opacity 700ms cubic-bezier(.4, 0, .2, 1);
+  will-change: transform;
 }
 .bar .wordmark {
   pointer-events: auto;
   line-height: 1.4;
-  padding: 0.3rem 0.85rem;
-  border: var(--rule-w) solid color-mix(in srgb, var(--ink) 55%, transparent);
+  padding: 0.6rem 2.5rem;
+  /* A soft grey line and a fill a shade off the paper: a dark rule around a
+     name reads as a mourning frame. */
+  border: var(--rule-w) solid var(--line);
   border-radius: 10px;
-  background: var(--paper);
+  background: var(--surface);
   transition: background-color 300ms var(--ease-out);
 }
-html.scrolled .bar .wordmark,
-html.scrolled .menu-btn { background: color-mix(in srgb, var(--paper) 50%, transparent); }
+html.scrolled .bar .wordmark { background: color-mix(in srgb, var(--surface) 65%, transparent); }
+html.scrolled .menu-btn { background: color-mix(in srgb, var(--paper) 65%, transparent); }
 .bar.is-hidden { transform: translateY(-100%); opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .bar, .bar .wordmark { transition: none; } }
 
