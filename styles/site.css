@@ -658,13 +658,13 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- Mobile bar, menu button and sheet ---------- */
-/* The bar on a phone is a plate around the name — the same radius and
-   outline as the Menu button — floating on the page with no ground of its
-   own. The bar keeps the old height (--bar-h), so nothing below it moves;
-   the safe-area inset is added on top, so where a device draws under the
-   status bar the plate clears it. The plate is centred. Once the page is
-   scrolled both plates let a third of the page through (no blur), and the bar slips away while scrolling down and
-   comes back on the way up — the same rule as on wordandmusic.art. */
+/* The bar on a phone runs the full width with a hairline under it and the
+   name centred. At the top of the page it has no ground of its own; once
+   the page scrolls under it, it takes a 65% paper fill (no blur), and it
+   slips away while scrolling down and comes back on the way up — the rule
+   of the header on wordandmusic.art. The bar keeps the old height (--bar-h),
+   so nothing below it moves; the safe-area inset is added on top, so where a
+   device draws under the status bar the name clears it. */
 :root { --bar-h: 3.5rem; }
 .bar {
   position: sticky;
@@ -676,27 +676,14 @@ ul, ol { list-style: none; }
   height: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
   padding: env(safe-area-inset-top, 0px) var(--pad) 0;
   background: transparent;
-  pointer-events: none;
-  transition: transform 700ms cubic-bezier(.4, 0, .2, 1), opacity 700ms cubic-bezier(.4, 0, .2, 1);
+  border-bottom: var(--rule-w) solid var(--line-soft);
+  transition: transform 700ms cubic-bezier(.4, 0, .2, 1), opacity 700ms cubic-bezier(.4, 0, .2, 1), background-color 900ms cubic-bezier(.4, 0, .2, 1);
   will-change: transform;
 }
-.bar .wordmark {
-  pointer-events: auto;
-  line-height: 1.4;
-  padding: 0.6rem 2.5rem;
-  /* A soft grey line and a fill a shade off the paper: a dark rule around a
-     name reads as a mourning frame. */
-  border: var(--rule-w) solid var(--line);
-  border-radius: 10px;
-  /* At the top of the page only the outline; the fill comes in once the
-     page scrolls under it. */
-  background: transparent;
-  transition: background-color 300ms var(--ease-out);
-}
-html.scrolled .bar .wordmark { background: color-mix(in srgb, var(--surface) 65%, transparent); }
-html.scrolled .menu-btn { background: color-mix(in srgb, var(--paper) 65%, transparent); }
+.bar .wordmark { line-height: var(--lh-text); }
+html.scrolled .bar { background: color-mix(in srgb, var(--paper) 65%, transparent); }
 .bar.is-hidden { transform: translateY(-100%); opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .bar, .bar .wordmark { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
 
 /* One outlined button, centred above the gesture bar: a soft radius rather
    than a pill, on a solid paper fill. */
