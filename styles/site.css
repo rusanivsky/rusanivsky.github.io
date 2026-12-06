@@ -334,12 +334,12 @@ ul, ol { list-style: none; }
 /* The paper grain is a surface treatment, not a page-only treatment. Repeat
    it on every solid colour that creates a visual field, while keeping images
    and video above the texture so the work itself stays clean. */
-:where(.bar, .sheet, .stage, .lb, .splash) { isolation: isolate; }
+:where(.sheet, .stage, .lb, .splash) { isolation: isolate; }
 :where(.row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot) {
   position: relative;
   isolation: isolate;
 }
-:where(.bar, .sheet, .stage, .row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot, .lb, .splash)::before {
+:where(.sheet, .stage, .row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot, .lb, .splash)::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -350,7 +350,7 @@ ul, ol { list-style: none; }
   background-size: var(--grain-size) var(--grain-size);
   mix-blend-mode: overlay;
 }
-:where(.bar, .sheet, .stage, .lb, .splash) > *,
+:where(.sheet, .stage, .lb, .splash) > *,
 :where(.row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot) img,
 :where(.player) iframe,
 :where(.player) video,
@@ -360,7 +360,7 @@ ul, ol { list-style: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .shell::after,
-  :where(.bar, .sheet, .stage, .row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot, .lb, .splash)::before {
+  :where(.sheet, .stage, .row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot, .lb, .splash)::before {
     display: none;
   }
 }
@@ -658,17 +658,25 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- Mobile bar, menu button and sheet ---------- */
+/* The bar on a phone is only the name, on no ground of its own: the page —
+   its paper and its green — runs up to the very top edge, under the bar and,
+   where a device or browser draws the page under the status bar, under that
+   too. The safe-area inset is added above the name, so on a screen that has
+   no such inset the name stays exactly where it was; on one that has, the
+   name sits just below the system bar instead of under it. The bar keeps its
+   own height (a transparent rule holds the old line's pixel), so nothing
+   below it moves. */
 .bar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem var(--pad);
-  background: var(--paper);
-  border-bottom: var(--rule-w) solid var(--line-soft);
+  padding: calc(0.9rem + env(safe-area-inset-top, 0px)) var(--pad) 0.9rem;
+  background: transparent;
+  border-bottom: var(--rule-w) solid transparent;
 }
+.bar .wordmark { line-height: var(--lh-text); }
 @media (min-width: 61rem) { .bar, .menu-btn { display: none; } }
 
 /* One outlined button, centred above the gesture bar: a soft radius rather
@@ -894,6 +902,16 @@ html.glow-baked.sub main::before, html.home-glow-baked main.home::before { displ
   html.sub main > canvas.glow.glow-foot,
   html main.home > canvas.glow.glow-foot { display: none; }
 }
+@media (max-width: 60.99rem) {
+  /* On a phone the bar has no ground of its own: lift the glow by the
+     bar's height so it starts at the top of the screen, not under the bar. */
+  html.sub main, html main.home { --glow-lift: calc(1.8rem + var(--t-lead) * var(--lh-text) + var(--rule-w) + env(safe-area-inset-top, 0px)); }
+  html.sub main::before, html main.home::before,
+  html.sub main > canvas.glow:not(.glow-foot), html main.home > canvas.glow:not(.glow-foot) {
+    top: calc(-1 * var(--glow-lift));
+  }
+}
+
 .stage > canvas.glow {
   position: absolute;
   top: 0;
