@@ -158,15 +158,15 @@ const rail = (here, path) => `
 /* The mobile menu lives at the bottom of the screen, where the thumb already
    is: one outlined button, centred, and the menu rises from the bottom as a
    sheet. The bar on top keeps only the name. The close button sits inside the
-   sheet at exactly the same spot as the opener, so the label simply changes
-   from «Menu» to «Close» while focus stays inside the dialog. */
+   sheet at exactly the same spot as the opener, and its word turns from
+   «Menu» to «Close» as the sheet rises, while focus stays inside the dialog. */
 const mobile = (here, path) => {
   const label = ui('menu');
   return `
 <div class="bar">
   <a class="wordmark" href="${href('/')}">${ui('name')}</a>
 </div>
-<button type="button" id="menu-open" class="menu-btn" aria-expanded="false" aria-controls="drawer">${label}</button>
+<button type="button" id="menu-open" class="menu-btn" aria-expanded="false" aria-controls="drawer"><span class="lbl lbl-menu">${label}</span><span class="lbl lbl-close" aria-hidden="true">${ui('close')}</span></button>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="${attr(label)}" hidden>
   <div class="sheet">
     <div class="group">${navLinks(NAV_MAIN, here)}</div>
@@ -178,7 +178,7 @@ const mobile = (here, path) => {
       ${themeControl()}
     </div>
   </div>
-  <button type="button" id="menu-close" class="menu-btn">${ui('close')}</button>
+  <button type="button" id="menu-close" class="menu-btn"><span class="lbl lbl-menu" aria-hidden="true">${label}</span><span class="lbl lbl-close">${ui('close')}</span></button>
 </div>`;
 };
 
