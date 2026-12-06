@@ -658,23 +658,21 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- Mobile bar, menu button and sheet ---------- */
-/* The bar on a phone is only the name, on no ground of its own: the page —
-   its paper and its green — runs up to the very top edge, under the bar and,
-   where a device or browser draws the page under the status bar, under that
-   too. The safe-area inset is added above the name, so on a screen that has
-   no such inset the name stays exactly where it was; on one that has, the
-   name sits just below the system bar instead of under it. The bar keeps its
-   own height (a transparent rule holds the old line's pixel), so nothing
-   below it moves. */
+/* The bar on a phone is the name and a hairline, on no ground of its own:
+   it stays at the top while the page — its paper, its green and the work —
+   scrolls under it. The safe-area inset is added above the name, so on a
+   screen that has no such inset the name stays exactly where it was; on one
+   that has, the name sits just below the system bar instead of under it. */
 .bar {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: calc(0.9rem + env(safe-area-inset-top, 0px)) var(--pad) 0.9rem;
   background: transparent;
-  border-bottom: var(--rule-w) solid transparent;
+  border-bottom: var(--rule-w) solid var(--line-soft);
 }
 .bar .wordmark { line-height: var(--lh-text); }
 @media (min-width: 61rem) { .bar, .menu-btn { display: none; } }
@@ -706,6 +704,17 @@ ul, ol { list-style: none; }
 /* The visible button is smaller than a fingertip; the hit area is not. */
 .menu-btn::after { content: ''; position: absolute; inset: -6px -4px; }
 .menu-btn:active { background: var(--surface); }
+/* Both buttons carry both words, stacked in one cell, so they are the same
+   width and the word can change in place: Menu lifts away as Close rises
+   in when the sheet opens, and back again as it closes. */
+.menu-btn { display: inline-grid; place-items: center; }
+.menu-btn .lbl { grid-area: 1 / 1; transition: transform 380ms var(--ease-out), opacity 300ms var(--ease-out); }
+#menu-open .lbl-close { opacity: 0; transform: translateY(60%); }
+#menu-close .lbl-menu { opacity: 1; transform: none; }
+#menu-close .lbl-close { opacity: 0; transform: translateY(60%); }
+.drawer.open #menu-close .lbl-menu { opacity: 0; transform: translateY(-60%); }
+.drawer.open #menu-close .lbl-close { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .menu-btn .lbl { transition: none; } }
 .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (prefers-contrast: more) { .menu-btn { border-color: var(--ink); } }
 /* The last line of a page must not end up under the button. */
