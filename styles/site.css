@@ -679,9 +679,9 @@ ul, ol { list-style: none; }
   bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
   z-index: 25;
   transform: translateX(-50%);
-  min-width: 5.75rem;
-  height: 2.375rem;
-  padding: 0 1.2rem;
+  min-width: 4.75rem;
+  height: 2rem;
+  padding: 0 1rem;
   border: var(--rule-w) solid color-mix(in srgb, var(--ink) 55%, transparent);
   border-radius: 10px;
   background: color-mix(in srgb, var(--paper) 80%, transparent);
@@ -698,7 +698,7 @@ ul, ol { list-style: none; }
   transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease);
 }
 /* The visible button is smaller than a fingertip; the hit area is not. */
-.menu-btn::after { content: ''; position: absolute; inset: -4px -2px; }
+.menu-btn::after { content: ''; position: absolute; inset: -6px -4px; }
 .menu-btn:active { background: var(--surface); }
 .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
