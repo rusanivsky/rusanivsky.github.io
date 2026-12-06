@@ -719,9 +719,12 @@ ul, ol { list-style: none; }
 @media (min-width: 61rem) { .bar, .menu-btn { display: none; } }
 .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (prefers-contrast: more) { .menu-btn { border-color: var(--ink); } }
-/* The last line of a page must not end up under the button. */
+/* The last line of a page must not end up under the button. The room is
+   kept inside the shell, on the page's own paper, and the lower glow is
+   carried down into it (below), so the page does not end in a bare band. */
 @media (max-width: 60.99rem) {
-  body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+  :root { --menu-room: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+  .shell { padding-bottom: var(--menu-room); }
 }
 
 .drawer[hidden] { display: none; }
@@ -732,7 +735,7 @@ ul, ol { list-style: none; }
   background: color-mix(in srgb, #000 0%, transparent);
   transition: background-color 420ms var(--ease-out);
 }
-.drawer.open { background: color-mix(in srgb, #000 38%, transparent); }
+.drawer.open { background: color-mix(in srgb, #000 50%, transparent); }
 /* The sheet rises from the bottom edge. Its own bottom padding leaves room
    for the Close button, which stays exactly where Menu was. */
 .drawer .sheet {
@@ -915,6 +918,10 @@ html.glow-baked.sub main::before, html.home-glow-baked main.home::before { displ
   html.sub main::before, html main.home::before,
   html.sub main > canvas.glow:not(.glow-foot), html main.home > canvas.glow:not(.glow-foot) {
     top: calc(-1 * var(--glow-lift));
+  }
+  html.sub main::after, html main.home::after,
+  html.sub main > canvas.glow.glow-foot, html main.home > canvas.glow.glow-foot {
+    bottom: calc(-1 * var(--menu-room));
   }
 }
 
