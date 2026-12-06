@@ -680,7 +680,7 @@ ul, ol { list-style: none; }
 @media (min-width: 61rem) { .bar, .menu-btn { display: none; } }
 
 /* One outlined button, centred above the gesture bar: a soft radius rather
-   than a pill, on a lightly clear, slightly blurred paper fill. */
+   than a pill, on a solid paper fill. */
 .menu-btn {
   position: fixed;
   left: 50%;
@@ -692,9 +692,7 @@ ul, ol { list-style: none; }
   padding: 0 1rem;
   border: var(--rule-w) solid color-mix(in srgb, var(--ink) 55%, transparent);
   border-radius: 10px;
-  background: color-mix(in srgb, var(--paper) 80%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: var(--paper);
   color: var(--ink);
   font: inherit;
   font-size: var(--t-label);
@@ -709,9 +707,6 @@ ul, ol { list-style: none; }
 .menu-btn::after { content: ''; position: absolute; inset: -6px -4px; }
 .menu-btn:active { background: var(--surface); }
 .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .menu-btn { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
-}
 @media (prefers-contrast: more) { .menu-btn { border-color: var(--ink); } }
 /* The last line of a page must not end up under the button. */
 @media (max-width: 60.99rem) {
