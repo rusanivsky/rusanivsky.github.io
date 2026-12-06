@@ -675,7 +675,6 @@ ul, ol { list-style: none; }
   border-bottom: var(--rule-w) solid var(--line-soft);
 }
 .bar .wordmark { line-height: var(--lh-text); }
-@media (min-width: 61rem) { .bar, .menu-btn { display: none; } }
 
 /* One outlined button, centred above the gesture bar: a soft radius rather
    than a pill, on a solid paper fill. */
@@ -715,6 +714,9 @@ ul, ol { list-style: none; }
 .drawer.open #menu-close .lbl-menu { opacity: 0; transform: translateY(-60%); }
 .drawer.open #menu-close .lbl-close { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .menu-btn .lbl { transition: none; } }
+/* Phones only: the desktop has the rail. Kept after every .menu-btn rule so
+   none of them can bring the button back on a wide screen. */
+@media (min-width: 61rem) { .bar, .menu-btn { display: none; } }
 .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (prefers-contrast: more) { .menu-btn { border-color: var(--ink); } }
 /* The last line of a page must not end up under the button. */
