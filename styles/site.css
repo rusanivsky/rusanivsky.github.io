@@ -334,12 +334,12 @@ ul, ol { list-style: none; }
 /* The paper grain is a surface treatment, not a page-only treatment. Repeat
    it on every solid colour that creates a visual field, while keeping images
    and video above the texture so the work itself stays clean. */
-:where(.bar, .drawer, .stage, .lb, .splash) { isolation: isolate; }
+:where(.bar, .sheet, .stage, .lb, .splash) { isolation: isolate; }
 :where(.row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot) {
   position: relative;
   isolation: isolate;
 }
-:where(.bar, .drawer, .stage, .row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot, .lb, .splash)::before {
+:where(.bar, .sheet, .stage, .row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot, .lb, .splash)::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -350,7 +350,7 @@ ul, ol { list-style: none; }
   background-size: var(--grain-size) var(--grain-size);
   mix-blend-mode: overlay;
 }
-:where(.bar, .drawer, .stage, .lb, .splash) > *,
+:where(.bar, .sheet, .stage, .lb, .splash) > *,
 :where(.row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot) img,
 :where(.player) iframe,
 :where(.player) video,
@@ -360,7 +360,7 @@ ul, ol { list-style: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .shell::after,
-  :where(.bar, .drawer, .stage, .row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot, .lb, .splash)::before {
+  :where(.bar, .sheet, .stage, .row-preview, .work-cover, .player, figure.shot, .portrait, .collage .shot, .lb, .splash)::before {
     display: none;
   }
 }
@@ -657,7 +657,7 @@ ul, ol { list-style: none; }
   gap: 0.7rem;
 }
 
-/* ---------- Mobile bar and drawer ---------- */
+/* ---------- Mobile bar, menu button and sheet ---------- */
 .bar {
   position: sticky;
   top: 0;
@@ -669,95 +669,92 @@ ul, ol { list-style: none; }
   background: var(--paper);
   border-bottom: var(--rule-w) solid var(--line-soft);
 }
-.bar button, .drawer-top button {
+@media (min-width: 61rem) { .bar, .menu-btn { display: none; } }
+
+/* One outlined button, centred above the gesture bar: a soft radius rather
+   than a pill, on a lightly clear, slightly blurred paper fill. */
+.menu-btn {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  transform: translateX(-50%);
+  min-width: 4.75rem;
+  height: 2rem;
+  padding: 0 1rem;
+  border: var(--rule-w) solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font: inherit;
   font-size: var(--t-label);
   font-weight: var(--w-semi);
   letter-spacing: var(--track-label);
   text-transform: uppercase;
-}
-.burger-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  color: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease);
 }
-.burger-icon {
-  width: 14px;
-  height: 14px;
-  position: relative;
-  display: inline-block;
-  flex-shrink: 0;
+/* The visible button is smaller than a fingertip; the hit area is not. */
+.menu-btn::after { content: ''; position: absolute; inset: -6px -4px; }
+.menu-btn:active { background: var(--surface); }
+.menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .menu-btn { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-.burger-icon .line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1.5px;
-  margin-top: -0.75px;
-  background-color: currentColor;
-  border-radius: 1px;
-  transform-origin: center center;
-  transition: transform 280ms var(--ease-out), opacity 200ms var(--ease-out);
+@media (prefers-contrast: more) { .menu-btn { border-color: var(--ink); } }
+/* The last line of a page must not end up under the button. */
+@media (max-width: 60.99rem) {
+  body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
 }
-.burger-icon .line-top {
-  transform: translateY(-4.5px);
-}
-.burger-icon .line-mid {
-  transform: translateY(0);
-}
-.burger-icon .line-bot {
-  transform: translateY(4.5px);
-}
-.burger-btn[aria-expanded="true"] .line-top,
-.drawer.open #menu-close .line-top {
-  transform: rotate(45deg);
-}
-.burger-btn[aria-expanded="true"] .line-mid,
-.drawer.open #menu-close .line-mid {
-  opacity: 0;
-  transform: scale(0);
-}
-.burger-btn[aria-expanded="true"] .line-bot,
-.drawer.open #menu-close .line-bot {
-  transform: rotate(-45deg);
-}
-@media (min-width: 61rem) { .bar { display: none; } }
 
 .drawer[hidden] { display: none; }
 .drawer {
   position: fixed;
   inset: 0;
   z-index: 30;
-  background: var(--paper);
-  /* The same top padding as the bar, so the name and the button the menu
-     opens from stay on exactly the same line when it opens and when it
-     closes. A tenth of a rem of difference is enough to see the header
-     twitch on every tap. */
-  padding: 0.9rem var(--pad) 3rem;
+  background: color-mix(in srgb, #000 0%, transparent);
+  transition: background-color 420ms var(--ease-out);
+}
+.drawer.open { background: color-mix(in srgb, #000 38%, transparent); }
+/* The sheet rises from the bottom edge. Its own bottom padding leaves room
+   for the Close button, which stays exactly where Menu was. */
+.drawer .sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: calc(100% - 3.5rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border-top: var(--rule-w) solid var(--line-soft);
+  border-radius: 10px 10px 0 0;
+  padding: 1.6rem var(--pad) calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  transform: translateY(100%);
+  transition: transform 460ms var(--ease-out);
 }
-.drawer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+.drawer.open .sheet { transform: translateY(0); }
 .drawer a { display: block; font-size: var(--t-lead); font-weight: var(--w-regular); line-height: 2.2; }
-/* Animate the menu links, keeping its header fixed and fully visible. */
 .drawer .group {
-  transform: translateY(-6px);
+  transform: translateY(14px);
   opacity: 0;
-  transition: transform 280ms var(--ease-out), opacity 280ms var(--ease-out);
+  transition: transform 520ms var(--ease-out), opacity 520ms var(--ease-out);
 }
+.drawer .group:nth-child(2) { transition-delay: 40ms; }
+.drawer .group:nth-child(3) { transition-delay: 80ms; }
 .drawer.open .group { transform: translateY(0); opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .burger-icon .line, .drawer .group { transition: none !important; }
-  .drawer .group { transform: none; }
-}
 .drawer .group + .group { margin-top: 1rem; padding-top: 1rem; border-top: var(--rule-w) solid var(--line-soft); }
 .drawer .group.small a { color: var(--muted); }
 .drawer .group.small .theme a { font-size: var(--t-meta); line-height: 2.1; }
 .drawer .lang + .theme-modes { margin-top: 1.1rem; }
+.drawer .menu-btn { z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .drawer, .drawer .sheet, .drawer .group { transition: none !important; }
+  .drawer .group { transform: none; }
+}
 
 /* The old site's green on a subpage. It is not a header colour: the rail and
    the bar stay paper, and the green lies as a wide glow in the top right of

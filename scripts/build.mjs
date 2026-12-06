@@ -155,39 +155,30 @@ const rail = (here, path) => `
   </div>
 </nav>`;
 
+/* The mobile menu lives at the bottom of the screen, where the thumb already
+   is: one outlined button, centred, and the menu rises from the bottom as a
+   sheet. The bar on top keeps only the name. The close button sits inside the
+   sheet at exactly the same spot as the opener, so the label simply changes
+   from «Menu» to «Close» while focus stays inside the dialog. */
 const mobile = (here, path) => {
-  const label = here === '/' ? ui('menuHome') : ui('menu');
+  const label = ui('menu');
   return `
 <div class="bar">
   <a class="wordmark" href="${href('/')}">${ui('name')}</a>
-  <button type="button" id="menu-open" class="burger-btn" aria-expanded="false" aria-controls="drawer" aria-label="${attr(label)}">
-    <span class="burger-label">${label}</span>
-    <span class="burger-icon" aria-hidden="true">
-      <span class="line line-top"></span>
-      <span class="line line-mid"></span>
-      <span class="line line-bot"></span>
-    </span>
-  </button>
 </div>
+<button type="button" id="menu-open" class="menu-btn" aria-expanded="false" aria-controls="drawer">${label}</button>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="${attr(label)}" hidden>
-  <div class="drawer-top">
-    <span class="wordmark">${ui('name')}</span>
-    <button type="button" id="menu-close" class="burger-btn" aria-label="${attr(ui('close'))}">
-      <span class="burger-icon" aria-hidden="true">
-        <span class="line line-top"></span>
-        <span class="line line-mid"></span>
-        <span class="line line-bot"></span>
-      </span>
-    </button>
+  <div class="sheet">
+    <div class="group">${navLinks(NAV_MAIN, here)}</div>
+    <div class="group">${navLinks(NAV_SECOND, here)}</div>
+    <div class="group small">
+      ${navLinks(NAV_MINOR, here)}
+      ${ELSEWHERE.map(([h, l]) => `<a href="${h}" target="_blank" rel="noopener">${l}</a>`).join('')}
+      ${langControl(path)}
+      ${themeControl()}
+    </div>
   </div>
-  <div class="group">${navLinks(NAV_MAIN, here)}</div>
-  <div class="group">${navLinks(NAV_SECOND, here)}</div>
-  <div class="group small">
-    ${navLinks(NAV_MINOR, here)}
-    ${ELSEWHERE.map(([h, l]) => `<a href="${h}" target="_blank" rel="noopener">${l}</a>`).join('')}
-    ${langControl(path)}
-    ${themeControl()}
-  </div>
+  <button type="button" id="menu-close" class="menu-btn">${ui('close')}</button>
 </div>`;
 };
 

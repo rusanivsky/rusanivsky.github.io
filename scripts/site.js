@@ -255,7 +255,7 @@
       }
       closing = true;
       var onEnd = function (event) {
-        if (event && (!event.target.classList.contains('group') || event.propertyName !== 'transform')) return;
+        if (event && (!event.target.classList.contains('sheet') || event.propertyName !== 'transform')) return;
         drawer.removeEventListener('transitionend', onEnd);
         clearTimeout(timer);
         if (!drawer.classList.contains('open')) {
@@ -264,13 +264,14 @@
         closing = false;
         if (opener) opener.focus();
       };
-      var timer = setTimeout(onEnd, 300);
+      var timer = setTimeout(onEnd, 520);
       drawer.addEventListener('transitionend', onEnd);
     }
     if (opener) opener.addEventListener('click', openDrawer);
     if (closer) closer.addEventListener('click', closeDrawer);
+    /* A link, or a tap on the dimmed page above the sheet, closes it. */
     drawer.addEventListener('click', function (e) {
-      if (e.target.closest('a')) closeDrawer();
+      if (e.target === drawer || e.target.closest('a')) closeDrawer();
     });
     drawer.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeDrawer();
