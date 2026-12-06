@@ -658,11 +658,14 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- Mobile bar, menu button and sheet ---------- */
-/* The bar on a phone is the name and a hairline, on no ground of its own:
-   it stays at the top while the page — its paper, its green and the work —
-   scrolls under it. The safe-area inset is added above the name, so on a
-   screen that has no such inset the name stays exactly where it was; on one
-   that has, the name sits just below the system bar instead of under it. */
+/* The bar on a phone is a plate around the name — the same radius and
+   outline as the Menu button — floating on the page with no ground of its
+   own. The bar keeps the old height (--bar-h), so nothing below it moves;
+   the safe-area inset is added on top, so where a device draws under the
+   status bar the plate clears it. Once the page is scrolled both plates go
+   half clear (no blur), and the bar slips away while scrolling down and
+   comes back on the way up — the same rule as on wordandmusic.art. */
+:root { --bar-h: 3.5rem; }
 .bar {
   position: sticky;
   top: 0;
@@ -670,11 +673,25 @@ ul, ol { list-style: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: calc(0.9rem + env(safe-area-inset-top, 0px)) var(--pad) 0.9rem;
+  height: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) var(--pad) 0;
   background: transparent;
-  border-bottom: var(--rule-w) solid var(--line-soft);
+  pointer-events: none;
+  transition: transform 700ms cubic-bezier(.4, 0, .2, 1), opacity 700ms cubic-bezier(.4, 0, .2, 1);
 }
-.bar .wordmark { line-height: var(--lh-text); }
+.bar .wordmark {
+  pointer-events: auto;
+  line-height: 1.4;
+  padding: 0.3rem 0.85rem;
+  border: var(--rule-w) solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border-radius: 10px;
+  background: var(--paper);
+  transition: background-color 300ms var(--ease-out);
+}
+html.scrolled .bar .wordmark,
+html.scrolled .menu-btn { background: color-mix(in srgb, var(--paper) 50%, transparent); }
+.bar.is-hidden { transform: translateY(-100%); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .bar, .bar .wordmark { transition: none; } }
 
 /* One outlined button, centred above the gesture bar: a soft radius rather
    than a pill, on a solid paper fill. */
@@ -698,7 +715,7 @@ ul, ol { list-style: none; }
   text-transform: uppercase;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease);
+  transition: border-color var(--t) var(--ease), background-color 300ms var(--ease-out);
 }
 /* The visible button is smaller than a fingertip; the hit area is not. */
 .menu-btn::after { content: ''; position: absolute; inset: -6px -4px; }
@@ -914,7 +931,7 @@ html.glow-baked.sub main::before, html.home-glow-baked main.home::before { displ
 @media (max-width: 60.99rem) {
   /* On a phone the bar has no ground of its own: lift the glow by the
      bar's height so it starts at the top of the screen, not under the bar. */
-  html.sub main, html main.home { --glow-lift: calc(1.8rem + var(--t-lead) * var(--lh-text) + var(--rule-w) + env(safe-area-inset-top, 0px)); }
+  html.sub main, html main.home { --glow-lift: calc(var(--bar-h) + env(safe-area-inset-top, 0px)); }
   html.sub main::before, html main.home::before,
   html.sub main > canvas.glow:not(.glow-foot), html main.home > canvas.glow:not(.glow-foot) {
     top: calc(-1 * var(--glow-lift));

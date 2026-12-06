@@ -278,6 +278,47 @@
     });
   }
 
+  /* ---------- Mobile bar: half clear once scrolled, away while scrolling down ----------
+     The same rule as the header on wordandmusic.art: always shown near the
+     top (220px) and while the menu is open or the name has focus; elsewhere
+     it hides on the way down and returns on the way up, after 24px of travel
+     in one direction so a small touch correction or a bounce does not flip
+     it. A hidden bar is inert, so its link leaves the tab order. */
+  var bar = document.querySelector('.bar');
+  if (bar) {
+    var barMobile = window.matchMedia('(max-width: 60.99rem)');
+    var lastY = Math.max(0, window.scrollY);
+    var direction = 0;
+    var travel = 0;
+    var barFrame = 0;
+    var showBar = function (show) {
+      bar.classList.toggle('is-hidden', !show);
+      bar.inert = !show;
+    };
+    var updateBar = function () {
+      barFrame = 0;
+      var y = Math.min(Math.max(0, window.scrollY), Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
+      var delta = y - lastY;
+      root.classList.toggle('scrolled', y > 8);
+      var menuIsOpen = drawer && !drawer.hidden;
+      if (!barMobile.matches || y <= 220 || menuIsOpen || bar.contains(document.activeElement)) showBar(true);
+      else if (delta) {
+        var next = delta > 0 ? 1 : -1;
+        if (next !== direction) { direction = next; travel = 0; }
+        travel += Math.abs(delta);
+        if (travel >= 24) showBar(direction < 0);
+      }
+      if (y <= 220 || menuIsOpen) { direction = 0; travel = 0; }
+      lastY = y;
+    };
+    window.addEventListener('scroll', function () {
+      if (!barFrame) barFrame = requestAnimationFrame(updateBar);
+    }, { passive: true });
+    window.addEventListener('pageshow', function () { lastY = Math.max(0, window.scrollY); showBar(true); updateBar(); });
+    bar.addEventListener('focusin', function () { showBar(true); });
+    updateBar();
+  }
+
   /* ---------- Home: index + stage ----------
      The collage stays put. Only compact local video previews animate. */
   var stage = document.getElementById('stage');
