@@ -132,6 +132,33 @@ export const projects = [
   },
 
   {
+    id: 'p-leadership-and-resilience',
+    slug: 'leadership-and-resilience',
+    title: { en: 'Leadership and Resilience', ua: 'Лідерство і Стійкість' },
+    year: '2025–2026',
+    client: 'Ukrainian Defenders Leadership Center, NaUKMA',
+    clientLabel: { en: 'Ukrainian Defenders Leadership Center, NaUKMA', ua: 'Центр лідерства захисників України НаУКМА' },
+    context: 'commissioned',
+    disciplines: ['video'],
+    roles: ['Camera', 'Editing'],
+    shortDescription: {
+      en: 'Reportage films about a leadership programme for veterans at the National University of Kyiv-Mohyla Academy: the autumn 2025 and spring 2026 cohorts.',
+      ua: 'Репортажні ролики про програму лідерства для ветеранів і ветеранок у Києво-Могилянській академії: групи осені 2025-го та весни 2026 року.',
+    },
+    credits: [
+      { en: 'Camera Operators — Dmytro Zolotov and Kyrylo Rusanivsky', ua: 'Оператори — Дмитро Золотов і Кирило Русанівський' },
+      { en: 'Editing — Kyrylo Rusanivsky', ua: 'Монтаж — Кирило Русанівський' },
+    ],
+    cover: `${THUMB}yt-IYMs6Tm6cv8.webp`,
+    media: [
+      video('yt', 'IYMs6Tm6cv8', { en: 'Leadership and Resilience, Spring 2026', ua: 'Лідерство і Стійкість — весна 2026' }, `${THUMB}yt-IYMs6Tm6cv8.webp`),
+      video('yt', 'fxpXDw9TSi4', { en: 'Leadership and Resilience, Fall 2025', ua: 'Лідерство і Стійкість — осінь 2025' }, `${THUMB}yt-fxpXDw9TSi4.webp`),
+    ],
+    externalLinks: [],
+    featured: false,
+  },
+
+  {
     id: 'p-reportage',
     slug: 'reportage',
     title: { en: 'Reportage', ua: 'Репортаж' },

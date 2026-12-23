@@ -1105,7 +1105,7 @@ function projectPage(p, index) {
 
   let sequence;
   if (isVideo) {
-    sequence = p.media.map((v, i) => `<div class="span-${spanFor(dim(v.poster))}">
+    sequence = p.media.map((m) => ({ ...m, title: L(m.title) })).map((v, i) => `<div class="span-${spanFor(dim(v.poster))}">
       ${player(v, i === 0)}
 ${p.slug === 'reels' ? '' : `      <p class="vid-title">${esc(v.title)}</p>`}
     </div>`).join('\n');

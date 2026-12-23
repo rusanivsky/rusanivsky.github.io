@@ -72,3 +72,10 @@ User report: video start-up felt chaotic — several server films played at once
   hover advances real time, leave holds that time, and a coarse-pointer tablet
   remains on posters until explicit play. After scrolling away and returning,
   touch playback remains paused. Poster changes only after actual playback.
+
+## Controls over the picture (2026-12-23)
+User report: the button row above a server film pushed it below its neighbours
+in a catalogue row. The two buttons now lie over the frame in its lower right
+corner, white with a dark shadow so they read on any picture; the status text
+shares the row. This supersedes the "above the frame" position in AC2. Hit
+targets (44px), labels, DOM order and playback behaviour do not change.
