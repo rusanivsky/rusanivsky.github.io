@@ -406,8 +406,8 @@ ${LIVE ? (index ? '' : '<meta name="robots" content="noindex">\n') : '<meta name
 <link rel="preload" href="/fonts/prata-${LANG === 'ua' ? 'cyrillic' : 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
 ${LANG === 'ua' ? '<link rel="preload" href="/fonts/fixel-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<link rel="stylesheet" href="/min/site.css?v=${CSS_V}">
 ${head}<script>${splashBoot(!sub)}</script>
-<script src="/scripts/gallery-layout.js?v=${GALLERY_V}" defer></script>
-<script src="/min/site.js?v=${JS_V}" defer></script>
+<script src="/scripts/gallery-layout.js?v=${GALLERY_V}" defer fetchpriority="high"></script>
+<script src="/min/site.js?v=${JS_V}" defer fetchpriority="high"></script>
 ${here === '/design/' ? `<script src="/scripts/design-masonry.js?v=${DESIGN_V}" defer></script>` : ''}
 ${LIVE ? `<script src="/scripts/google-analytics.js?v=${GA_V}" defer></script>\n` : ''}
 <script type="speculationrules">${PREFETCH}</script>
