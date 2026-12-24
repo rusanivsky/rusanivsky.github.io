@@ -28,7 +28,7 @@ const short = (file) =>
 const sizes = JSON.parse(readFileSync(new URL('../data/media-sizes.json', import.meta.url), 'utf8'));
 const rates = JSON.parse(readFileSync(new URL('../data/rates.json', import.meta.url), 'utf8'));
 
-/* More than half of the stylesheet and a third of the script are comments,
+/* Comments and indentation are 45% of the stylesheet and 35% of the script,
    and the stylesheet holds up the first paint. The sources keep every word;
    the pages link the light copies written here. Edit the sources, never
    /min/: the next build writes it again. */
