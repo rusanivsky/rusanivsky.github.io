@@ -80,7 +80,7 @@ def load_page(lang):
     html = path.read_text(encoding='utf-8')
     parsed = TembravaText(html)
     css = '\n'.join((ROOT / h.lstrip('/')).read_text(encoding='utf-8')
-                    for h in parsed.stylesheets if h != '/styles/site.css' and (ROOT / h.lstrip('/')).is_file())
+                    for h in parsed.stylesheets if h != '/min/site.css' and (ROOT / h.lstrip('/')).is_file())
     return html, css, parsed
 
 

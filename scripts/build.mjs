@@ -13,12 +13,14 @@ import { mkdirSync, writeFileSync, readFileSync, copyFileSync, existsSync, readd
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { Script } from 'node:vm';
 import { projects, videoCatalogue, clients } from '../data/projects.mjs';
 import { UI, PRACTICE_INTRO, CAPABILITIES } from '../data/ui.mjs';
 import ladder from '../data/media-ladder.json' with { type: 'json' };
 import brief from '../data/brief.json' with { type: 'json' };
 import galleryHints from '../data/gallery-layout.json' with { type: 'json' };
 import galleryLayout from './gallery-layout.js';
+import { minifyCss, minifyJs } from './minify.mjs';
 
 const short = (file) =>
   createHash('sha1').update(readFileSync(new URL('../' + file, import.meta.url))).digest('hex').slice(0, 8);
@@ -26,8 +28,26 @@ const short = (file) =>
 const sizes = JSON.parse(readFileSync(new URL('../data/media-sizes.json', import.meta.url), 'utf8'));
 const rates = JSON.parse(readFileSync(new URL('../data/rates.json', import.meta.url), 'utf8'));
 
-const CSS_V = short('styles/site.css');
-const JS_V = short('scripts/site.js');
+/* More than half of the stylesheet and a third of the script are comments,
+   and the stylesheet holds up the first paint. The sources keep every word;
+   the pages link the light copies written here. Edit the sources, never
+   /min/: the next build writes it again. */
+function light(source, target, minify) {
+  const code = minify(readFileSync(new URL('../' + source, import.meta.url), 'utf8'));
+  if (target.endsWith('.js')) new Script(code, { filename: target });   // throws on a syntax error
+  // The copy lives in another folder, so an address counted from the source
+  // would quietly miss there.
+  for (const [whole, a, b, c] of target.endsWith('.css') ? code.matchAll(/url\((?:"([^"]*)"|'([^']*)'|([^)"']*))\)/g) : []) {
+    if (!/^(?:\/|data:|https?:)/.test(a ?? b ?? c)) throw new Error(`${source}: ${whole} must start with /`);
+  }
+  const out = new URL('../' + target, import.meta.url);
+  mkdirSync(dirname(fileURLToPath(out)), { recursive: true });
+  writeFileSync(out, code);
+  return short(target);
+}
+
+const CSS_V = light('styles/site.css', 'min/site.css', minifyCss);
+const JS_V = light('scripts/site.js', 'min/site.js', minifyJs);
 const GALLERY_V = short('scripts/gallery-layout.js');
 const DESIGN_V = short('scripts/design-masonry.js');
 // Social networks cache a card by URL and never re-fetch it, so the OG image
@@ -163,9 +183,9 @@ const rail = (here, path) => `
 const mobile = (here, path) => {
   const label = ui('menu');
   return `
-<div class="bar">
+<header class="bar">
   <a class="wordmark" href="${href('/')}">${ui('name')}</a>
-</div>
+</header>
 <button type="button" id="menu-open" class="menu-btn" aria-expanded="false" aria-controls="drawer"><span class="lbl lbl-menu">${label}</span><span class="lbl lbl-close" aria-hidden="true">${ui('close')}</span></button>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="${attr(label)}" hidden>
   <div class="sheet">
@@ -323,7 +343,19 @@ const OG_ALT = {
   ua: 'Кирило Русанівський — фотограф, відеомонтажер і графічний дизайнер, Київ',
 };
 
-function page({ here, path, title, description, body, ogImage = '/og-image.jpg', head = '' }) {
+/* A page the reader is about to open is fetched while the pointer still rests
+   on its link, so it opens at once. Only documents, and only this site's own:
+   the pictures and the films stay where they are until they are needed. */
+const PREFETCH = JSON.stringify({ prefetch: [{
+  where: { and: [
+    { href_matches: '/*' },
+    { not: { href_matches: ['/media/*', '/r/*', '/*.txt'] } },
+    { not: { selector_matches: '[download], [target="_blank"], [data-lb]' } },
+  ] },
+  eagerness: 'moderate',
+}] });
+
+function page({ here, path, title, description, body, ogImage = '/og-image.jpg', head = '', index = true }) {
   const canonical = other(LANG, path);
   const seo = SEO[canonical];
   if (seo) {
@@ -343,7 +375,7 @@ function page({ here, path, title, description, body, ogImage = '/og-image.jpg',
 <title>${esc(title)}</title>
 <meta name="description" content="${attr(description)}">
 <meta name="author" content="Kyrylo Rusanivsky">
-${LIVE ? '' : '<meta name="robots" content="noindex, nofollow">\n'}<link rel="canonical" href="${SITE}${canonical}">
+${LIVE ? (index ? '' : '<meta name="robots" content="noindex">\n') : '<meta name="robots" content="noindex, nofollow">\n'}<link rel="canonical" href="${SITE}${canonical}">
 <link rel="alternate" hreflang="en" href="${SITE}${other('en', path)}">
 <link rel="alternate" hreflang="uk" href="${SITE}${other('ua', path)}">
 <link rel="alternate" hreflang="x-default" href="${SITE}${other('en', path)}">
@@ -372,12 +404,13 @@ ${LIVE ? '' : '<meta name="robots" content="noindex, nofollow">\n'}<link rel="ca
 <link rel="manifest" href="/site.webmanifest?v=${ICON_V}">
 <link rel="preload" href="/fonts/fixel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/prata-${LANG === 'ua' ? 'cyrillic' : 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
-${LANG === 'ua' ? '<link rel="preload" href="/fonts/fixel-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<link rel="stylesheet" href="/styles/site.css?v=${CSS_V}">
+${LANG === 'ua' ? '<link rel="preload" href="/fonts/fixel-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<link rel="stylesheet" href="/min/site.css?v=${CSS_V}">
 ${head}<script>${splashBoot(!sub)}</script>
 <script src="/scripts/gallery-layout.js?v=${GALLERY_V}" defer></script>
-<script src="/scripts/site.js?v=${JS_V}" defer></script>
+<script src="/min/site.js?v=${JS_V}" defer></script>
 ${here === '/design/' ? `<script src="/scripts/design-masonry.js?v=${DESIGN_V}" defer></script>` : ''}
 ${LIVE ? `<script src="/scripts/google-analytics.js?v=${GA_V}" defer></script>\n` : ''}
+<script type="speculationrules">${PREFETCH}</script>
 </head>
 <body>
 <a class="skip" href="#main">${ui('skip')}</a>
@@ -924,6 +957,8 @@ ${homeCollage()}
 const LEAD_SPAN = (d) => spanAt(9, d, 6, 9);
 const RESTSPAN = (d) => spanAt(6, d, 3, 6);
 
+/* The lead card opens its page, so its cover is the first thing drawn there
+   and is asked for first; every other cover waits for the scroll. */
 function workCard(p, { lead = false, curated = false } = {}) {
   const meta = projectMeta(p);
   const d = dim(p.cover);
@@ -935,7 +970,7 @@ function workCard(p, { lead = false, curated = false } = {}) {
   if (p.coverFocus) vars.push(`--focus:${p.coverFocus}`);
   const style = vars.length ? ` style="${attr(vars.join(';'))}"` : '';
   return `<a class="work" href="${href(workPath(p))}"${curated ? style : ''}>
-  <span class="work-cover"${curated ? '' : focusStyle(p)}>${img(p.cover, L(p.title), { sizes: sizesFor(curated ? (lead ? LEAD_SPAN : RESTSPAN)(d) : 6) })}</span>
+  <span class="work-cover"${curated ? '' : focusStyle(p)}>${img(p.cover, L(p.title), { eager: lead, sizes: sizesFor(curated ? (lead ? LEAD_SPAN : RESTSPAN)(d) : 6) })}</span>
   ${t(p.title, 'work-title')}
   <span class="work-meta">${metaBits(p, esc).slice(1).join(' · ') || esc(meta[0])}</span>
 </a>`;
@@ -1066,7 +1101,7 @@ function storyChapter(p, c) {
     inner = `<div class="wm-type">
       ${c.specimen.map((s) => `<p class="tembrava wm-specimen"${langAttr(s)}>${esc(s)}</p>`).join('')}
       <p class="tembrava wm-specimen-line"${langAttr(c.specimenLine)}>${esc(c.specimenLine)}</p>
-      <div class="wm-alphabet">${c.lines.map((k) => markSvg(k, marks.lines[k].text, 'wm-line')).join('')}</div>
+      <div class="wm-alphabet" role="group" tabindex="0" aria-label="${attr(L(c.title))}">${c.lines.map((k) => markSvg(k, marks.lines[k].text, 'wm-line')).join('')}</div>
       <div class="wm-pair">
         <figure><p class="tembrava wm-ss"${langAttr(c.ss01.text)}>${esc(c.ss01.text)}</p><figcaption>${esc(L(c.ss01.default))}</figcaption></figure>
         <figure><p class="tembrava wm-ss wm-ss01"${langAttr(c.ss01.text)}>${esc(c.ss01.text)}</p><figcaption>${esc(L(c.ss01.feature))}</figcaption></figure>
@@ -1096,6 +1131,13 @@ function storyChapter(p, c) {
 }
 
 /* ---------------- project pages ---------------- */
+
+/* Two projects can carry one name — word&music is filmed here and drawn there.
+   In a tab or a search result the discipline tells them apart. */
+const ownTitle = (p) =>
+  projects.some((o) => o !== p && L(o.title) === L(p.title))
+    ? `${L(p.title)}, ${L(DISCIPLINE[p.disciplines[0]]).toLowerCase()}`
+    : L(p.title);
 
 function projectPage(p, index) {
   const meta = projectMeta(p);
@@ -1180,7 +1222,7 @@ ${sequence}
   return page({
     here: p.section ? `/${p.section}/` : '',
     path: workPath(p),
-    title: `${L(p.title)} — ${ui('name')}`,
+    title: `${ownTitle(p)} — ${ui('name')}`,
     description: L(p.shortDescription),
     body,
     ogImage: p.cover,
@@ -1270,7 +1312,7 @@ function infoPage() {
       <picture>
         <source type="image/avif" srcset="/media/portrait/photo-640.avif 640w, /media/portrait/photo-768.avif 768w" sizes="(min-width: 61rem) 20.4rem, (min-width: 34rem) 22.1rem, 92vw">
         <source type="image/webp" srcset="/media/portrait/photo-640.webp 640w, /media/portrait/photo-768.webp 768w" sizes="(min-width: 61rem) 20.4rem, (min-width: 34rem) 22.1rem, 92vw">
-        <img src="/media/portrait/photo-768.webp" width="768" height="960" alt="${attr(L(PORTRAIT_ALT))}" loading="lazy" decoding="async">
+        <img src="/media/portrait/photo-768.webp" width="768" height="960" alt="${attr(L(PORTRAIT_ALT))}" fetchpriority="high" loading="eager" decoding="async">
       </picture>
     </figure>
   </div>
@@ -1579,7 +1621,7 @@ function notFound() {
   </div>
   <div class="col-full">${foot()}</div>
 </main>`;
-  return page({ here: '', path: '/404.html', title: `${ui('notFound')} — ${ui('name')}`, description: L(UI.notFound), body });
+  return page({ here: '', path: '/404.html', title: `${ui('notFound')} — ${ui('name')}`, description: L(UI.notFound), body, index: false });
 }
 
 /* Legacy addresses keep working: a canonical to the new target plus a meta

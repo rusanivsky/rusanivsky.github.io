@@ -6526,5 +6526,19 @@
    2400,
    "/media/photo/a-place-to-pause/20250726-202645-A-2400.webp"
   ]
+ ],
+ "/media/video/thumbs/yt-_t_72SQRkOM.webp": [
+  [
+   480,
+   "/media/video/thumbs/yt-_t_72SQRkOM-480.webp"
+  ],
+  [
+   960,
+   "/media/video/thumbs/yt-_t_72SQRkOM-960.webp"
+  ],
+  [
+   1280,
+   "/media/video/thumbs/yt-_t_72SQRkOM.webp"
+  ]
  ]
 }

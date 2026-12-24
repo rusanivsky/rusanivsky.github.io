@@ -136,7 +136,6 @@
   --pace: 1.6;
 
   /* The original green remains a pale wash over the light paper. */
-  --green: #2b3e2d;
   --head-tint: #a9c5a2;
 
   color-scheme: light;
@@ -153,7 +152,7 @@
   --surface: #1b1b18;
   --stage-bg: #1b1b18;
   --grain: 0.18;
-  --grain-image: url("grain.webp");
+  --grain-image: url("/styles/grain.webp");
   --grain-size: 160px;
   --head-tint: #42563f;
   color-scheme: dark;
@@ -171,7 +170,7 @@
     --surface: #1b1b18;
     --stage-bg: #1b1b18;
     --grain: 0.18;
-    --grain-image: url("grain.webp");
+    --grain-image: url("/styles/grain.webp");
     --grain-size: 160px;
     --head-tint: #42563f;
     color-scheme: dark;
@@ -206,9 +205,7 @@
   .col-5 { grid-column: 1 / span 5; }
   .col-7 { grid-column: 1 / span 7; }
   .col-8 { grid-column: 1 / span 8; }
-  .col-9 { grid-column: 1 / span 9; }
   .col-full { grid-column: 1 / -1; }
-  .col-stage { grid-column: 5 / -1; }
 
   /* The col-* classes pin a start line, which is what puts one thing on one
      row. The span-* classes only claim a width, so frames of a sequence flow
@@ -248,11 +245,6 @@ html[data-grid] .g12 {
    width of the bar and shift every line under the header. */
 html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 
-/* Locking the page means fixing it where it stands, not just hiding its
-   overflow: overflow alone lets the page fall back to the top on some
-   browsers, and the scroll position has to be given back on close. */
-html.nav-lock, html.nav-lock body { overflow: hidden; }
-html.nav-lock body { position: fixed; inset-inline: 0; width: 100%; }
 body {
   margin: 0;
   background: var(--paper);
@@ -384,14 +376,6 @@ ul, ol { list-style: none; }
 /* ============================================================
    Typography — one role per step, applied by class, never ad hoc.
    ============================================================ */
-.t-label {
-  font-size: var(--t-label);
-  font-weight: var(--w-semi);
-  letter-spacing: var(--track-label);
-  text-transform: uppercase;
-  line-height: 1.4;
-  color: var(--faint);
-}
 .t-meta {
   font-size: var(--t-meta);
   font-weight: var(--w-regular);
@@ -612,7 +596,6 @@ ul, ol { list-style: none; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.theme .sep { color: var(--line); }
 .theme-modes {
   margin-top: 0.55rem;
   gap: 0.35rem;
@@ -2019,7 +2002,6 @@ html.fx .lf.lf-in .w { opacity: 1; }
 @media (min-width: 61rem) {
   .stage-frame { container-type: size; display: grid; place-items: center; margin-inline: clamp(1.25rem, 2.2vw, 3rem); }
   .home-collage {
-    --collage-columns: 2;
     --collage-ratio: var(--ratio2);
     position: relative;
     width: min(100cqw, 100cqh * var(--collage-ratio));
@@ -2046,12 +2028,12 @@ html.fx .lf.lf-in .w { opacity: 1; }
   .collage-motion-toggle:hover, .collage-motion-toggle:focus-visible { color: var(--ink); }
 }
 @media (min-width: 80rem) {
-  .home-collage { --collage-columns: 3; --collage-ratio: var(--ratio3); }
+  .home-collage { --collage-ratio: var(--ratio3); }
   .collage-tile { left: var(--x3); top: var(--y3); width: var(--w3); height: var(--h3); }
   .collage-tile:nth-child(-n + 14) { display: block; }
 }
 @media (min-width: 90rem) {
-  .home-collage { --collage-columns: 4; --collage-ratio: var(--ratio4); }
+  .home-collage { --collage-ratio: var(--ratio4); }
   .collage-tile { left: var(--x4); top: var(--y4); width: var(--w4); height: var(--h4); }
   .collage-tile:nth-child(n) { display: block; }
 }
