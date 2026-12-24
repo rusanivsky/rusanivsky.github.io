@@ -6,6 +6,7 @@
 <title>This page is not here. — Kyrylo Rusanivsky</title>
 <meta name="description" content="This page is not here.">
 <meta name="author" content="Kyrylo Rusanivsky">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://rusanivsky.com/404.html">
 <link rel="alternate" hreflang="en" href="https://rusanivsky.com/404.html">
 <link rel="alternate" hreflang="uk" href="https://rusanivsky.com/ua/404.html">
@@ -35,7 +36,7 @@
 <link rel="manifest" href="/site.webmanifest?v=11e55758">
 <link rel="preload" href="/fonts/fixel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/prata-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles/site.css?v=7d757c8a">
+<link rel="stylesheet" href="/min/site.css?v=811ea46d">
 <script>(function(){try{
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var r=document.documentElement;r.className+=' fx';
@@ -53,10 +54,11 @@ setTimeout(function(){r.className=r.className.replace(/ splash-o(n|ff)/g,'');},2
 addEventListener('load',finish);
 setTimeout(finish,6000);}catch(e){}})();</script>
 <script src="/scripts/gallery-layout.js?v=1ab48dfa" defer></script>
-<script src="/scripts/site.js?v=dccec503" defer></script>
+<script src="/min/site.js?v=bfacc2d3" defer></script>
 
 <script src="/scripts/google-analytics.js?v=d5f2d15b" defer></script>
 
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/media/*","/r/*","/*.txt"]}},{"not":{"selector_matches":"[download], [target=\"_blank\"], [data-lb]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -79,9 +81,9 @@ setTimeout(finish,6000);}catch(e){}})();</script>
   </div>
 </nav>
 
-<div class="bar">
+<header class="bar">
   <a class="wordmark" href="/">Kyrylo Rusanivsky</a>
-</div>
+</header>
 <button type="button" id="menu-open" class="menu-btn" aria-expanded="false" aria-controls="drawer"><span class="lbl lbl-menu">Menu</span><span class="lbl lbl-close" aria-hidden="true">Close</span></button>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet">

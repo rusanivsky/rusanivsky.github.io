@@ -101,12 +101,13 @@ const project = () => {
   return p;
 };
 
-// Case-specific CSS: inline <style> blocks plus local stylesheets other than site.css.
+// Case-specific CSS: inline <style> blocks plus local stylesheets other than the
+// site-wide one, which the pages link as its light copy /min/site.css.
 function caseStylesheets(lang) {
   const { doc } = page(lang);
   return all(doc, e => e.tag === 'link' && /\bstylesheet\b/i.test(e.attrs.rel || '') && (e.attrs.href || '').startsWith('/'))
     .map(e => e.attrs.href.split(/[?#]/)[0])
-    .filter(h => h !== '/styles/site.css');
+    .filter(h => h !== '/min/site.css');
 }
 function caseCSS(lang) {
   const { doc } = page(lang);
@@ -256,8 +257,9 @@ test('word&music case — system story (docs/wordmusic-case.md)', async t => {
       urls[lang] = refs[0];
     }
     assert.equal(urls.en, urls.ua, 'both languages load the same subset');
-    const site = read('styles/site.css');
-    assert.doesNotMatch(site, /tembrava/i, 'styles/site.css has no Tembrava @font-face');
+    for (const site of ['styles/site.css', 'min/site.css']) {
+      assert.doesNotMatch(read(site), /tembrava/i, `${site} has no Tembrava @font-face`);
+    }
     const caseSheets = new Set([...caseStylesheets('en'), ...caseStylesheets('ua')]);
     const others = walk(root).filter(f => f.endsWith('.html'))
       .map(f => relative(root, f))

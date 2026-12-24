@@ -89,7 +89,7 @@ test('home and photographic pages load the versioned layout before site code', (
   for (const prefix of ['', 'ua/']) for (const path of ['index.html', ...photoProjects.map(p => `${pagePath(p)}index.html`)]) {
     const scripts = tags(read(prefix + path), 'script').map(a => a.src).filter(Boolean);
     const layout = scripts.indexOf(`/scripts/gallery-layout.js?v=${version}`);
-    const site = scripts.findIndex(src => /^\/scripts\/site\.js\?v=/.test(src));
+    const site = scripts.findIndex(src => /^\/min\/site\.js\?v=/.test(src));
     assert.ok(layout >= 0 && site > layout, `${prefix}${path}: dependency load order`);
   }
 });

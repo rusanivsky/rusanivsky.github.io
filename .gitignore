@@ -7,3 +7,5 @@ _ds/
 .visual/
 .claude/
 _originals/
+__pycache__/
+.wrangler/
