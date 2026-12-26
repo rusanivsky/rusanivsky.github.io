@@ -101,8 +101,9 @@ background added, no italic in headings, no "01/02/03" labels, no monospace
 labels, no pill buttons.
 
 **AC11. Mockups.** The `mockups` chapter shows, in pairs and in this order:
-the "On the Wings of Love" (24.10.2026) poster on a citylight and the
-"New Year Fantasy" (27.12.2026) poster at a bus stop, then four views of the
+the "On the Wings of Love" (24.10.2026) poster on a citylight and eight A2
+posters of the October–December 2026 concerts on a wall, the two pictures at
+one height, then four views of the
 "New Year Fantasy" programme (stack, back and front, open, fold). Every
 caption and alt text calls the picture a mockup: the street scenes are
 generated, not photographs of installed posters.
@@ -122,6 +123,11 @@ shows: mark, typeface, posters, posts, stories, banners, programme, website.
 `data/wordmusic-marks.json`. Palettes and specimen text: inside `story`.
 
 ## Review log
+
+- 26 December 2026: owner withdrew the winter bus-stop mockup everywhere and
+  asked for the wall of eight posters. The wall takes its place (AC11); the
+  withdrawn WebP files are deleted. The 20 December concert did not take
+  place, so its poster is not on the wall.
 
 - 26 December 2026: owner asked for the programme section instead of the
   performers on the iPhone mockup (AC12).

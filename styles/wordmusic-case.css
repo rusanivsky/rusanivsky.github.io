@@ -54,6 +54,9 @@
 .wm-pair-grid, .wm-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .wm-formats.wm-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .wm-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* A 4:5 picture beside a 5:4 one: the columns are shared 16:25 after the frame
+   padding is taken out, so both pictures come out at the same height. */
+.wm-mixed { --pad: clamp(1rem, 2.5vw, 2.75rem); grid-template-columns: calc(2 * var(--pad) + (100% - var(--col-gap) - 4 * var(--pad)) * 16 / 41) minmax(0, 1fr); align-items: start; }
 .wm-group .design-frame img { max-height: 72svh; }
 /* Match the coloured artwork rectangles themselves, not only their frames.
    The ellipse defines the landscape format; the heart loses only empty ground. */
@@ -66,7 +69,7 @@
   .wm-palettes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
-  .wm-marks, .wm-pair, .wm-pair-grid, .wm-formats, .wm-formats.wm-three { grid-template-columns: minmax(0, 1fr); }
+  .wm-marks, .wm-pair, .wm-pair-grid, .wm-mixed, .wm-formats, .wm-formats.wm-three { grid-template-columns: minmax(0, 1fr); }
   /* The long alphabet lines keep a readable height and scroll inside their band. */
   .wm-alphabet { overflow-x: auto; }
   .wm-line { width: auto; height: 1.6rem; max-width: none; max-height: none; }

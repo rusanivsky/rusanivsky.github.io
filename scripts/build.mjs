@@ -1082,6 +1082,7 @@ const GROUP_SIZES = {
   wide: '(min-width: 61rem) calc(100vw - 18rem), 100vw',
   strip: '(min-width: 61rem) calc((100vw - 18rem) / 4), 50vw',
   pair: '(min-width: 61rem) calc((100vw - 18rem) / 2), 100vw',
+  mixed: '(min-width: 61rem) calc((100vw - 18rem) * .61), 100vw',
 };
 
 function storyChapter(p, c) {

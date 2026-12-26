@@ -257,13 +257,13 @@
         }
       },
       {
-        "id": "dg-word-and-music-mockup-poster-winter",
+        "id": "dg-word-and-music-mockup-poster-wall",
         "type": "image",
-        "src": "/media/design/cases/word-and-music-mockup-poster-winter.webp",
-        "alt": "New Year Fantasy, 27 December 2026: poster at a bus stop, mockup",
+        "src": "/media/design/cases/word-and-music-mockup-poster-wall.webp",
+        "alt": "Concerts of October–December 2026: eight A2 posters on a wall, mockup",
         "caption": {
-          "en": "New Year Fantasy, 27 December 2026: poster at a bus stop, mockup",
-          "ua": "«Новорічна Фантазія», 27 грудня 2026: афіша на зупинці, мокап"
+          "en": "Concerts of October–December 2026: eight A2 posters on a wall, mockup",
+          "ua": "Концерти жовтня–грудня 2026: вісім афіш A2 на стіні, мокап"
         }
       },
       {
@@ -685,15 +685,15 @@
           "ua": "Афіші та програмка"
         },
         "body": {
-          "en": "Mockups of the A2 posters in the street and of the printed programme for New Year Fantasy: an A4 sheet of heavy board folded once.",
-          "ua": "Мокапи афіш A2 на вулиці та друкованої програмки «Новорічної Фантазії»: аркуш A4 щільного картону з одним згином."
+          "en": "Mockups of the A2 posters in the street and on a wall, and of the printed programme for New Year Fantasy: an A4 sheet of heavy board folded once.",
+          "ua": "Мокапи афіш A2 на вулиці й на стіні та друкованої програмки «Новорічної Фантазії»: аркуш A4 щільного картону з одним згином."
         },
         "groups": [
           {
-            "layout": "pair",
+            "layout": "mixed",
             "media": [
               "dg-word-and-music-mockup-poster-autumn",
-              "dg-word-and-music-mockup-poster-winter"
+              "dg-word-and-music-mockup-poster-wall"
             ]
           },
           {
