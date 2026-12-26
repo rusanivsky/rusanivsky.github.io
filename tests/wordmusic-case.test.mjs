@@ -451,13 +451,15 @@ test('word&music case — system story (docs/wordmusic-case.md)', async t => {
     }
   });
 
-  await t.test('AC11: mockups — two street posters and four programme views', () => {
+  await t.test('AC11: mockups — citylight, poster wall and four programme views; winter bus stop withdrawn', () => {
     for (const lang of ['en', 'ua']) {
       const imgs = imagesIn(page(lang).chapter('mockups'));
       const names = imgs.map(i => i.attrs.src.replace('/media/design/cases/word-and-music-mockup-', '').replace('.webp', ''));
-      assert.deepEqual(names, ['poster-autumn', 'poster-winter', 'programme-stack', 'programme-covers', 'programme-open', 'programme-fold'], `${lang}: mockup order`);
+      assert.deepEqual(names, ['poster-autumn', 'poster-wall', 'programme-stack', 'programme-covers', 'programme-open', 'programme-fold'], `${lang}: mockup order`);
       for (const img of imgs) assert.match(img.attrs.alt || '', lang === 'ua' ? /мокап/i : /mockup/i, `${lang}: named as a mockup`);
     }
+    for (const path of ['data/design-projects.json', 'data/media-ladder.json', 'data/media-sizes.json']) assert.ok(!read(path).includes('mockup-poster-winter'), `${path}: no withdrawn mockup`);
+    assert.ok(!readdirSync(resolve(root, 'media/design/cases')).some(n => n.includes('mockup-poster-winter')), 'withdrawn mockup files are removed');
   });
 
   await t.test('AC12: website — desktop and phone mockups', () => {
