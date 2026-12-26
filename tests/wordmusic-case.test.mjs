@@ -436,6 +436,7 @@ test('word&music case — system story (docs/wordmusic-case.md)', async t => {
     const heart = p.media.find(m => system.media.includes(m.id) && /heart/i.test(m.alt));
     assert.ok(heart && heart.src !== '/media/design/cases/word-and-music-form-heart.webp', 'heart form uses updated artwork at a new path');
     assert.notEqual(p.cover, '/media/design/cases/word-and-music-cover.webp', 'case cover uses updated artwork at a new path');
+    assert.notEqual(p.cover, '/media/design/cases/word-and-music-krila-20261007-cover.webp', 'case cover shows the poster, programme and website mockups');
     for (const src of [heart.src, p.cover]) {
       const ladder = JSON.parse(read('data/media-ladder.json'));
       assert.ok(Array.isArray(ladder[src]) && ladder[src].length > 1, `${src}: new responsive ladder exists`);
