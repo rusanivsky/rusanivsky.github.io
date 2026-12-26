@@ -25,10 +25,11 @@ licence page. No font file other than the subset is published.
 `/ua/work/wordmusic-design/` (UA) render, after the existing project head,
 chapters with `<h2>` headings in this order, each chapter a `<section>` with
 `data-chapter` set to: `mark`, `typeface`, `system`, `in-use`,
-`second-event`. Headings EN: "Mark", "Tembrava Display", "System",
-"One concert, every format", "Vivre, Aimer, Rêver…"; UA: "Знак",
+`second-event`, `mockups`. Headings EN: "Mark", "Tembrava Display", "System",
+"One concert, every format", "Vivre, Aimer, Rêver…",
+"Posters and programme"; UA: "Знак",
 "Tembrava Display", "Система", "Один концерт — усі формати",
-"Vivre, Aimer, Rêver…". The project head keeps title `word&music`, the
+"Vivre, Aimer, Rêver…", "Афіші та програмка". The project head keeps title `word&music`, the
 client and the role as today.
 
 **AC2. Marks.** The `mark` chapter shows the three marks — word&music,
@@ -99,6 +100,13 @@ horizontal overflow at 375 px; no private paths; design bans: no cream page
 background added, no italic in headings, no "01/02/03" labels, no monospace
 labels, no pill buttons.
 
+**AC11. Mockups.** The `mockups` chapter shows, in pairs and in this order:
+the "On the Wings of Love" (24.10.2026) poster on a citylight and the
+"New Year Fantasy" (27.12.2026) poster at a bus stop, then four views of the
+"New Year Fantasy" programme (stack, back and front, open, fold). Every
+caption and alt text calls the picture a mockup: the street scenes are
+generated, not photographs of installed posters.
+
 ## Data model
 
 `data/design-projects.json` keeps the case; `media` lists every image. A new
@@ -106,6 +114,10 @@ labels, no pill buttons.
 `data/wordmusic-marks.json`. Palettes and specimen text: inside `story`.
 
 ## Review log
+
+- 26 December 2026: owner asked for two realistic poster mockups and several
+  programme mockups. Added as a sixth chapter, `mockups` (AC1 and AC11), so
+  the 16-export contract of `in-use` and AC7 stay as they were.
 
 - 8 October 2026: owner rejected equal outer frames because the coloured
   artwork rectangles still had different proportions. Both images now render
