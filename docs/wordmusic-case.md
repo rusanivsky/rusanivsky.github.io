@@ -196,3 +196,8 @@ shows: mark, typeface, posters, posts, stories, banners, programme, website.
   live build is byte-idempotent. Browser checks at 1440 and 374 CSS px
   show complete A2 panels and no horizontal overflow. Inventory tests
   exclude ignored local worktrees from the published-font scan.
+
+- 26 December 2026: case cover recomposed at the owner's request, 1600 × 2048,
+  same margins and logo strip. It now shows the autumn poster, the poster wall,
+  the programme stack and the website on iMac and iPhone, all uncropped, at
+  `word-and-music-20261226-cover.webp`. The old cover file stays for shared links.
