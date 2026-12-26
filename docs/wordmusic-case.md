@@ -108,7 +108,7 @@ caption and alt text calls the picture a mockup: the street scenes are
 generated, not photographs of installed posters.
 
 **AC12. Website.** The `website` chapter shows one pair in this order: the
-wordandmusic.art home page on a 27-inch iMac and the performers section of
+wordandmusic.art home page on a 27-inch iMac and the programme section of
 the "New Year Fantasy" page on an iPhone 18 Pro Max. The screens hold real
 captures of the live site; caption and alt text call the pictures mockups.
 
@@ -122,6 +122,9 @@ shows: mark, typeface, posters, posts, stories, banners, programme, website.
 `data/wordmusic-marks.json`. Palettes and specimen text: inside `story`.
 
 ## Review log
+
+- 26 December 2026: owner asked for the programme section instead of the
+  performers on the iPhone mockup (AC12).
 
 - 26 December 2026: owner asked for two pictures of the current website, on
   an iMac and an iPhone, and for a longer introduction because the page now
