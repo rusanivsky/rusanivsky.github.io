@@ -245,6 +245,66 @@
           "en": "A2 poster, night",
           "ua": "Афіша A2, нічна версія"
         }
+      },
+      {
+        "id": "dg-word-and-music-mockup-poster-autumn",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-poster-autumn.webp",
+        "alt": "On the Wings of Love, 24 October 2026: poster on a citylight, mockup",
+        "caption": {
+          "en": "On the Wings of Love, 24 October 2026: poster on a citylight, mockup",
+          "ua": "«На крилах кохання», 24 жовтня 2026: афіша на сітілайті, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-poster-winter",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-poster-winter.webp",
+        "alt": "New Year Fantasy, 27 December 2026: poster at a bus stop, mockup",
+        "caption": {
+          "en": "New Year Fantasy, 27 December 2026: poster at a bus stop, mockup",
+          "ua": "«Новорічна Фантазія», 27 грудня 2026: афіша на зупинці, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-programme-stack",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-programme-stack.webp",
+        "alt": "Programme, front, mockup",
+        "caption": {
+          "en": "Programme, front, mockup",
+          "ua": "Програмка, лицьова сторона, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-programme-covers",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-programme-covers.webp",
+        "alt": "Programme, back and front, mockup",
+        "caption": {
+          "en": "Programme, back and front, mockup",
+          "ua": "Програмка, зворот і лице, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-programme-open",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-programme-open.webp",
+        "alt": "Programme, open spread with performers and works, mockup",
+        "caption": {
+          "en": "Programme, open spread with performers and works, mockup",
+          "ua": "Програмка, розворот із виконавцями й творами, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-programme-fold",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-programme-fold.webp",
+        "alt": "Programme, board and fold in close-up, mockup",
+        "caption": {
+          "en": "Programme, board and fold in close-up, mockup",
+          "ua": "Програмка, картон і згин зблизька, мокап"
+        }
       }
     ],
     "externalLinks": [
@@ -594,6 +654,40 @@
             "layout": "wide",
             "media": [
               "dg-word-and-music-vivre-eventmate"
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "mockups",
+        "title": {
+          "en": "Posters and programme",
+          "ua": "Афіші та програмка"
+        },
+        "body": {
+          "en": "Mockups of the A2 posters in the street and of the printed programme for New Year Fantasy: an A4 sheet of heavy board folded once.",
+          "ua": "Мокапи афіш A2 на вулиці та друкованої програмки «Новорічної Фантазії»: аркуш A4 щільного картону з одним згином."
+        },
+        "groups": [
+          {
+            "layout": "pair",
+            "media": [
+              "dg-word-and-music-mockup-poster-autumn",
+              "dg-word-and-music-mockup-poster-winter"
+            ]
+          },
+          {
+            "layout": "pair",
+            "media": [
+              "dg-word-and-music-mockup-programme-stack",
+              "dg-word-and-music-mockup-programme-covers"
+            ]
+          },
+          {
+            "layout": "pair",
+            "media": [
+              "dg-word-and-music-mockup-programme-open",
+              "dg-word-and-music-mockup-programme-fold"
             ]
           }
         ]

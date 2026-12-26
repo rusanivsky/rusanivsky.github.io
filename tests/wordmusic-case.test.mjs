@@ -14,10 +14,10 @@ const read = path => readFileSync(resolve(root, path), 'utf8');
 const exists = path => existsSync(resolve(root, path));
 const SLUG = 'wordmusic-design';
 const PAGES = { en: `work/${SLUG}/index.html`, ua: `ua/work/${SLUG}/index.html` };
-const CHAPTERS = ['mark', 'typeface', 'system', 'in-use', 'second-event'];
+const CHAPTERS = ['mark', 'typeface', 'system', 'in-use', 'second-event', 'mockups'];
 const HEADINGS = {
-  en: ['Mark', 'Tembrava Display', 'System', 'One concert, every format', 'Vivre, Aimer, Rêver…'],
-  ua: ['Знак', 'Tembrava Display', 'Система', 'Один концерт — усі формати', 'Vivre, Aimer, Rêver…'],
+  en: ['Mark', 'Tembrava Display', 'System', 'One concert, every format', 'Vivre, Aimer, Rêver…', 'Posters and programme'],
+  ua: ['Знак', 'Tembrava Display', 'Система', 'Один концерт — усі формати', 'Vivre, Aimer, Rêver…', 'Афіші та програмка'],
 };
 const LICENSE = { en: '/tembrava/license/', ua: '/ua/tembrava/license/' };
 const privateSource = /(?:file:\/\/|\/Users\/|\/private\/|\/Volumes\/|fsprivate|KR\/Production\/|GoogleDrive|My Drive|drive\.google\.com|work\/source\/)/i;
@@ -183,7 +183,7 @@ function webpSize(path) {
 // =====================================================================
 
 test('word&music case — system story (docs/wordmusic-case.md)', async t => {
-  await t.test('AC1: five chapters in story order after the unchanged project head', () => {
+  await t.test('AC1: six chapters in story order after the unchanged project head', () => {
     const p = project();
     for (const lang of ['en', 'ua']) {
       const { main, chapters } = page(lang);
@@ -448,6 +448,15 @@ test('word&music case — system story (docs/wordmusic-case.md)', async t => {
     for (const lang of ['en', 'ua']) {
       const n = imagesIn(page(lang).chapter('second-event')).length;
       assert.ok(n >= 2 && n <= 3, `${lang}: 2–3 applications of Vivre, Aimer, Rêver… (found ${n})`);
+    }
+  });
+
+  await t.test('AC11: mockups — two street posters and four programme views', () => {
+    for (const lang of ['en', 'ua']) {
+      const imgs = imagesIn(page(lang).chapter('mockups'));
+      const names = imgs.map(i => i.attrs.src.replace('/media/design/cases/word-and-music-mockup-', '').replace('.webp', ''));
+      assert.deepEqual(names, ['poster-autumn', 'poster-winter', 'programme-stack', 'programme-covers', 'programme-open', 'programme-fold'], `${lang}: mockup order`);
+      for (const img of imgs) assert.match(img.attrs.alt || '', lang === 'ua' ? /мокап/i : /mockup/i, `${lang}: named as a mockup`);
     }
   });
 
