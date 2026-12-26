@@ -124,6 +124,10 @@ shows: mark, typeface, posters, posts, stories, banners, programme, website.
 
 ## Review log
 
+- 26 December 2026: owner chose a soft cotton paper grain for the programme
+  mockups. The four programme pictures and the programme stack on the case
+  cover are re-rendered in place: same file names, sizes and layout.
+
 - 26 December 2026: owner withdrew the winter bus-stop mockup everywhere and
   asked for the wall of eight posters. The wall takes its place (AC11); the
   withdrawn WebP files are deleted. The 20 December concert did not take
