@@ -25,11 +25,11 @@ licence page. No font file other than the subset is published.
 `/ua/work/wordmusic-design/` (UA) render, after the existing project head,
 chapters with `<h2>` headings in this order, each chapter a `<section>` with
 `data-chapter` set to: `mark`, `typeface`, `system`, `in-use`,
-`second-event`, `mockups`. Headings EN: "Mark", "Tembrava Display", "System",
+`second-event`, `mockups`, `website`. Headings EN: "Mark", "Tembrava Display", "System",
 "One concert, every format", "Vivre, Aimer, Rêver…",
-"Posters and programme"; UA: "Знак",
+"Posters and programme", "Website"; UA: "Знак",
 "Tembrava Display", "Система", "Один концерт — усі формати",
-"Vivre, Aimer, Rêver…", "Афіші та програмка". The project head keeps title `word&music`, the
+"Vivre, Aimer, Rêver…", "Афіші та програмка", "Сайт". The project head keeps title `word&music`, the
 client and the role as today.
 
 **AC2. Marks.** The `mark` chapter shows the three marks — word&music,
@@ -107,6 +107,14 @@ the "On the Wings of Love" (24.10.2026) poster on a citylight and the
 caption and alt text calls the picture a mockup: the street scenes are
 generated, not photographs of installed posters.
 
+**AC12. Website.** The `website` chapter shows one pair in this order: the
+wordandmusic.art home page on a 27-inch iMac and the performers section of
+the "New Year Fantasy" page on an iPhone 18 Pro Max. The screens hold real
+captures of the live site; caption and alt text call the pictures mockups.
+
+**AC13. Introduction.** The project introduction names everything the page
+shows: mark, typeface, posters, posts, stories, banners, programme, website.
+
 ## Data model
 
 `data/design-projects.json` keeps the case; `media` lists every image. A new
@@ -114,6 +122,10 @@ generated, not photographs of installed posters.
 `data/wordmusic-marks.json`. Palettes and specimen text: inside `story`.
 
 ## Review log
+
+- 26 December 2026: owner asked for two pictures of the current website, on
+  an iMac and an iPhone, and for a longer introduction because the page now
+  shows more. Added the seventh chapter, `website` (AC1, AC12), and AC13.
 
 - 26 December 2026: owner asked for two realistic poster mockups and several
   programme mockups. Added as a sixth chapter, `mockups` (AC1 and AC11), so

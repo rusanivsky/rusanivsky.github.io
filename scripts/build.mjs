@@ -1056,7 +1056,7 @@ if (projects.some((p) => p.story) && !CASE_FONT) throw new Error('fonts/tembrava
 // reader needs to be told which is which wherever it differs from the page.
 const textLang = (s) => (/[\u0400-\u04ff]/.test(s) ? 'uk' : /[àâçéèêëîïôûù]/i.test(s) ? 'fr' : 'en');
 const langAttr = (s) => (textLang(s) === (LANG === 'ua' ? 'uk' : 'en') ? '' : ` lang="${textLang(s)}"`);
-const CHAPTER_KINDS = new Set(['mark', 'typeface', 'system', 'in-use', 'second-event', 'mockups']);
+const CHAPTER_KINDS = new Set(['mark', 'typeface', 'system', 'in-use', 'second-event', 'mockups', 'website']);
 
 const markSvg = (key, label, cls = '') => {
   const m = marks.marks[key] || marks.lines[key];

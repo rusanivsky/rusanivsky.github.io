@@ -26,8 +26,8 @@
     },
     "execution": false,
     "shortDescription": {
-      "en": "Identity and concert graphics for word&music: a mark, a typeface drawn for the series and a system that turns every concert into posters, posts, stories and banners.",
-      "ua": "Айдентика й концертна графіка word&music: знак, шрифт, накреслений для серії, і система, що перетворює кожен концерт на афіші, пости, сторіс і банери."
+      "en": "Identity and concert graphics for word&music, a series of chamber concerts in Kyiv: a mark, a typeface drawn for the series and a system that turns every concert into posters, posts, stories and banners. The same system shapes the printed programme and the concert website.",
+      "ua": "Айдентика й концертна графіка word&music, серії камерних концертів у Києві: знак, шрифт, накреслений для серії, і система, що перетворює кожен концерт на афіші, пости, сторіс і банери. На цій системі побудовано й друковану програмку та сайт концертів."
     },
     "credits": [
       {
@@ -304,6 +304,26 @@
         "caption": {
           "en": "Programme, board and fold in close-up, mockup",
           "ua": "Програмка, картон і згин зблизька, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-website-imac",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-website-imac.webp",
+        "alt": "Home page on a 27-inch iMac, mockup",
+        "caption": {
+          "en": "Home page on a 27-inch iMac, mockup",
+          "ua": "Головна сторінка на iMac 27″, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-website-iphone",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-website-iphone.webp",
+        "alt": "New Year Fantasy, performers on an iPhone 18 Pro Max, mockup",
+        "caption": {
+          "en": "New Year Fantasy, performers on an iPhone 18 Pro Max, mockup",
+          "ua": "«Новорічна Фантазія», виконавці на iPhone 18 Pro Max, мокап"
         }
       }
     ],
@@ -688,6 +708,26 @@
             "media": [
               "dg-word-and-music-mockup-programme-open",
               "dg-word-and-music-mockup-programme-fold"
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "website",
+        "title": {
+          "en": "Website",
+          "ua": "Сайт"
+        },
+        "body": {
+          "en": "The website wordandmusic.art uses the same typeface and concert artwork, in Ukrainian and English, with light and night versions. Each concert has its own page with the programme, the performers and tickets.",
+          "ua": "Сайт wordandmusic.art має той самий шрифт і ту саму графіку концертів, українську й англійську мови, світлу й нічну версії. Кожен концерт має власну сторінку з програмою, виконавцями та квитками."
+        },
+        "groups": [
+          {
+            "layout": "pair",
+            "media": [
+              "dg-word-and-music-mockup-website-imac",
+              "dg-word-and-music-mockup-website-iphone"
             ]
           }
         ]
