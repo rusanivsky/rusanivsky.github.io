@@ -65,7 +65,7 @@
 .wm-chapter[data-chapter="system"] .wm-pair-grid img[src*="form-heart"] { object-position: center 58%; }
 .wm-strip .design-frame { padding: clamp(.5rem, 1.2vw, 1rem); }
 
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   .wm-palettes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {

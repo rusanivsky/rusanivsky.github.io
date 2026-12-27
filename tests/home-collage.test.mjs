@@ -43,7 +43,7 @@ test('AC2: home runtime removes slideshow switching', () => {
   const block = js.slice(js.indexOf('/* ---------- Home: index + stage'), js.indexOf('/* ---------- Editorial photo galleries'));
   assert.ok(block.length > 100);
   assert.doesNotMatch(block, /querySelectorAll\(['"]\.slide/);
-  assert.match(block, /61rem/, 'same desktop breakpoint as layout');
+  assert.match(block, /59rem/, 'same desktop breakpoint as layout');
 });
 
 // Exercise public media/DOM events, independent of implementation functions.
@@ -84,7 +84,7 @@ function setup({ desktop = true, reduced = false, saveData = false, expanded = t
   const expandedMQ = new Element(); expandedMQ.matches = expanded;
   const desktopMQ = new Element(), reducedMQ = new Element(), connection = new Element();
   desktopMQ.matches = desktop; reducedMQ.matches = reduced; connection.saveData = saveData;
-  const matchMedia = q => q.includes('61rem') ? desktopMQ : q.includes('80rem') ? expandedMQ : q.includes('reduced-motion') ? reducedMQ : { matches: true };
+  const matchMedia = q => q.includes('59rem') ? desktopMQ : q.includes('80rem') ? expandedMQ : q.includes('reduced-motion') ? reducedMQ : { matches: true };
   const js = read('scripts/site.js');
   const code = js.slice(js.indexOf('/* ---------- Home: index + stage'), js.indexOf('/* ---------- Editorial photo galleries'));
   const win = new Element(); win.matchMedia = matchMedia; win.innerWidth = 1400; win.innerHeight = 900;
@@ -163,7 +163,7 @@ test('AC8: playing video hides poster pixels; inactive fallback remains in marku
     const tiles = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter(m => hasClass(attrs(m[1]), 'collage-tile'));
     tiles.forEach((m, i) => {
       const sources = [...m[2].matchAll(/<source\b([^>]*)>/g)].map(x => attrs(x[1]));
-      const limit = i >= 14 ? '89.99rem' : (i === 7 || (i >= 8 && i !== 12)) ? '79.99rem' : '60.99rem';
+      const limit = i >= 14 ? '89.99rem' : (i === 7 || (i >= 8 && i !== 12)) ? '79.99rem' : '58.99rem';
       assert.ok(sources.some(s => s.media.includes(limit) && s.srcset.startsWith('data:image/')), 'hidden tile serves a tiny inline fallback instead of downloading photo');
     });
   }

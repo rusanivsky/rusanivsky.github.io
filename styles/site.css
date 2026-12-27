@@ -200,7 +200,7 @@
 }
 .g12 > * { grid-column: 1 / -1; }
 
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .col-4 { grid-column: 1 / span 4; }
   .col-5 { grid-column: 1 / span 5; }
   .col-7 { grid-column: 1 / span 7; }
@@ -434,7 +434,7 @@ ul, ol { list-style: none; }
    container, so the rail and the bar stay sticky. */
 .shell { position: relative; z-index: 1; min-height: 100svh; overflow-y: clip; }
 
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .shell { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); }
 }
 
@@ -442,7 +442,7 @@ ul, ol { list-style: none; }
    Desktop only. Below the breakpoint the top bar and drawer carry exactly
    the same links, so showing both would duplicate the whole navigation. */
 .rail { display: none; }
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .rail { display: flex; }
   .rail {
     position: sticky;
@@ -626,7 +626,7 @@ ul, ol { list-style: none; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .rail .theme-modes button { width: 1.75rem; height: 1.75rem; }
   .rail .theme-modes button svg { width: 0.875rem; height: 0.875rem; }
 }
@@ -708,13 +708,13 @@ html.scrolled .bar { background: color-mix(in srgb, var(--paper) 65%, transparen
 @media (prefers-reduced-motion: reduce) { .menu-btn .lbl { transition: none; } }
 /* Phones only: the desktop has the rail. Kept after every .menu-btn rule so
    none of them can bring the button back on a wide screen. */
-@media (min-width: 61rem) { .bar, .menu-btn { display: none; } }
+@media (min-width: 59rem) { .bar, .menu-btn { display: none; } }
 .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (prefers-contrast: more) { .menu-btn { border-color: var(--ink); } }
 /* The last line of a page must not end up under the button. The room is
    kept inside the shell, on the page's own paper, and the lower glow is
    carried down into it (below), so the page does not end in a bare band. */
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   :root { --menu-room: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
   .shell { padding-bottom: var(--menu-room); }
 }
@@ -760,6 +760,18 @@ html.scrolled .bar { background: color-mix(in srgb, var(--paper) 65%, transparen
 .drawer .group.small .theme a { font-size: var(--t-meta); line-height: 2.1; }
 .drawer .lang + .theme-modes { margin-top: 1.1rem; }
 .drawer .menu-btn { z-index: 2; }
+/* An unfolded phone is wide and short: the three groups stand side by side,
+   so the whole menu shows at once above the Close button. */
+@media (min-width: 40rem) {
+  .drawer .sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--pad); }
+  .drawer .group + .group { margin-top: 0; padding-top: 0; border-top: 0; }
+}
+/* A short narrow screen (a folded phone) keeps one column, set tighter. */
+@media (max-width: 39.99rem) and (max-height: 45rem) {
+  .drawer .sheet { padding-top: 1rem; }
+  .drawer a { line-height: 1.8; }
+  .drawer .group + .group { margin-top: 0.6rem; padding-top: 0.6rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .drawer, .drawer .sheet, .drawer .group { transition: none !important; }
   .drawer .group { transform: none; }
@@ -838,7 +850,7 @@ html.sub main::before, html main.home::before {
      straight segments: every kink between segments reads as a band. */
   background: var(--page-glow);
 }
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   html.sub main::after, html main.home::after {
     content: '';
     position: absolute;
@@ -859,7 +871,7 @@ html.sub main::before, html main.home::before {
    whole width of the column beside the rail (up to a screen and a third
    high), so the quarter reaches across the page without going under the
    rail. */
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   html main.home::before { display: none; }
   html.sub main {
     --glow-r: min(135svh, calc(100vw - var(--rail)));
@@ -889,7 +901,7 @@ html.sub main > canvas.glow, html main.home > canvas.glow {
 html:not(.glow-baked).sub main > canvas.glow,
 html:not(.home-glow-baked) main.home > canvas.glow { visibility: hidden; }
 html.glow-baked.sub main::before, html.home-glow-baked main.home::before { display: none; }
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   html.sub main > canvas.glow.glow-foot,
   html main.home > canvas.glow.glow-foot {
     top: auto;
@@ -899,11 +911,11 @@ html.glow-baked.sub main::before, html.home-glow-baked main.home::before { displ
   html:not(.glow-foot-baked).sub main > canvas.glow.glow-foot,
   html:not(.glow-foot-baked) main.home > canvas.glow.glow-foot { visibility: hidden; }
 }
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   html.sub main > canvas.glow.glow-foot,
   html main.home > canvas.glow.glow-foot { display: none; }
 }
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   /* On a phone the bar has no ground of its own: lift the glow by the
      bar's height so it starts at the top of the screen, not under the bar. */
   html.sub main, html main.home { --glow-lift: calc(var(--bar-h) + env(safe-area-inset-top, 0px)); }
@@ -961,7 +973,7 @@ html.stage-glow-baked .stage::after { display: none; }
    Home — index on four columns, stage on eight
    ============================================================ */
 .home { padding-inline: 0; }
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   /* One screen, and only the list of projects moves inside it. The heading,
      the standfirst, the foot line and the stage all hold still. */
   .home {
@@ -975,7 +987,7 @@ html.stage-glow-baked .stage::after { display: none; }
 }
 
 .index-col { padding: var(--page-top) var(--pad) 3rem; }
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .index-col {
     grid-column: 1 / span 4;
     /* The same bottom inset as the rail, so the list is cut on the line the
@@ -989,7 +1001,7 @@ html.stage-glow-baked .stage::after { display: none; }
 
 .standfirst { margin-top: 1.2rem; }
 .index { margin-top: 2.2rem; border-top: var(--rule-w) solid var(--line-soft); }
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .index {
     flex: 1 1 auto;
     min-height: 0;
@@ -1035,12 +1047,12 @@ html.stage-glow-baked .stage::after { display: none; }
 .row-meta .dot { color: var(--line); margin: 0 0.4rem; }
 .nowrap { white-space: nowrap; }
 
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .index .row-title { color: var(--muted); transition: color var(--t) var(--ease); }
   .index .row:focus-visible .row-title,
   .index .row:focus-visible .row-no { color: var(--ink); }
 }
-@media (hover: hover) and (min-width: 61rem) {
+@media (hover: hover) and (min-width: 59rem) {
   .index .row:hover .row-title, .index .row:hover .row-no { color: var(--ink); }
 }
 
@@ -1068,14 +1080,19 @@ html.stage-glow-baked .stage::after { display: none; }
   object-fit: cover;
   object-position: var(--focus, 50% 50%);
 }
-@media (min-width: 61rem) { .row-preview { display: none; } }
+@media (min-width: 59rem) { .row-preview { display: none; } }
 /* A photographic row on a phone: the stage frames side by side at the height
    of the 16:9 preview, whole, scrolled sideways and snapping to each frame.
    The strip bleeds to the right edge so the next frame shows as a promise. */
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
+  /* On a screen wider than tall (an unfolded phone, a phone on its side) a
+     full-width band would fill the window, so its height stops at a share of
+     it. An upright phone never reaches the limit. */
+  .row-preview { --preview-max: 64svh; max-width: calc(var(--preview-max) * 16 / 9); }
   .row-preview.row-strip {
+    max-width: none;
     aspect-ratio: auto;
-    height: calc((100vw - 2 * var(--pad)) * 9 / 16);
+    height: min((100vw - 2 * var(--pad)) * 9 / 16, var(--preview-max));
     display: flex;
     gap: 0.4rem;
     overflow-x: auto;
@@ -1100,7 +1117,7 @@ html.stage-glow-baked .stage::after { display: none; }
 
 /* ---------- Stage ---------- */
 .stage { display: none; }
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   /* The panel runs to the right edge of the window. Stopping it at the page
      padding left a dead strip of paper beside it that read as an extra
      column. */
@@ -1229,7 +1246,7 @@ html.stage-glow-baked .stage::after { display: none; }
    number has to be measured again — there is no way to derive a font's
    ascent in CSS. Below the breakpoint the rail is not on screen and none of
    this applies. */
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   :root { --page-top: 3.6rem; }
   .page { padding-block: var(--page-top) 6rem; }
 }
@@ -1271,8 +1288,11 @@ html.stage-glow-baked .stage::after { display: none; }
   row-gap: 2.2rem;
   align-items: start;
 }
-@media (min-width: 61rem) { .works { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 59rem) { .works { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 30rem) { .works { grid-template-columns: minmax(0, 1fr); } }
+/* An unfolded phone lying down (iPhone Duo: 951px) has the rail but not the
+   room for a composition beside it: the cards stay in two even columns. */
+@media (min-width: 59rem) and (max-width: 60.99rem) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .works > * { display: block; }
 
@@ -1296,7 +1316,7 @@ html.stage-glow-baked .stage::after { display: none; }
 /* Two related projects at the foot of a page are a pair, not a four-column
    spread with two empty columns after them. */
 .works-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 61rem) { .works-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 59rem) { .works-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Every preview in a selection is 16:9, whatever shape the cover itself is:
    a standing frame is cropped to the band rather than allowed to set its own
    height. The full-height original is untouched and still opens on the
@@ -1324,7 +1344,7 @@ html.stage-glow-baked .stage::after { display: none; }
 
 /* ---------- Project page ---------- */
 .project { padding-block: var(--page-top) 6rem; }
-@media (min-width: 61rem) { .project { padding-block: var(--page-top) 7rem; } }
+@media (min-width: 59rem) { .project { padding-block: var(--page-top) 7rem; } }
 
 .project-title { margin-top: 0.85rem; }
 .project-dek { margin-top: 1.05rem; }
@@ -1354,7 +1374,7 @@ html.stage-glow-baked .stage::after { display: none; }
    look at, and the page has no rhythm because nothing shares a screen with
    anything. The frame keeps its ratio and simply stops growing, centred in
    the column it was given. */
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .seq .player { max-width: calc(var(--frame-max) * 16 / 9); margin-inline: auto; }
   .seq .player.vertical { max-width: calc(var(--frame-max) * 9 / 16); }
   .seq figure.shot { width: fit-content; margin-inline: auto; }
@@ -1535,7 +1555,7 @@ figcaption { margin-top: 0.5rem; font-size: var(--t-label); color: var(--faint);
 .about-copy { grid-column: 1 / -1; }
 .about-figure { grid-column: 1 / -1; }
 .about-prose { margin-top: 1.2rem; }
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   /* Keep the heading at the page's usual position while the prose and the
      portrait meet at their lower edges. */
   .about-copy {
@@ -1554,14 +1574,14 @@ figcaption { margin-top: 0.5rem; font-size: var(--t-label); color: var(--faint);
 /* On a tablet the stack is still one column, but the full width of it is far
    too much face. The frame keeps a print-like size and stays at the start of
    the column; the phone, where 92vw is right, is left alone. */
-@media (min-width: 34rem) and (max-width: 60.99rem) {
+@media (min-width: 34rem) and (max-width: 58.99rem) {
   .about-figure { max-width: 22.1rem; }
 }
 
 .portrait { margin: 2rem 0 0; background: var(--stage-bg); }
 .portrait picture { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 61rem) { .portrait { margin-top: 0; } }
+@media (min-width: 59rem) { .portrait { margin-top: 0; } }
 
 /* Stacked, the frame turns on its side. A 4:5 portrait at the full width of
    a phone grows to something like a page and a half tall and pushes
@@ -1570,7 +1590,7 @@ figcaption { margin-top: 0.5rem; font-size: var(--t-label); color: var(--faint);
    crop is taken slightly above centre, which keeps both the face and the
    camera. This is the rule the public site already uses; it is copied here
    deliberately rather than invented again. */
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   .portrait picture { aspect-ratio: 5 / 4; }
   .portrait img { object-position: 50% 45%; }
 }
@@ -1579,7 +1599,7 @@ figcaption { margin-top: 0.5rem; font-size: var(--t-label); color: var(--faint);
    the left, who it was for on the right. They are different kinds of thing
    and they read as a pair, not as one list that wrapped. Stacked below the
    breakpoint, in the order they are written. */
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .pair-left { grid-column: 1 / span 6; }
   .pair-right { grid-column: 7 / -1; }
 }
@@ -1588,7 +1608,7 @@ figcaption { margin-top: 0.5rem; font-size: var(--t-label); color: var(--faint);
    Without it «Selected clients» sat straight on the last line of the block
    above and the two read as one run-on list. The same 3.4rem every section
    takes, because that is exactly what it now is. */
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   .pair-right { margin-top: 3.4rem; }
 }
 
@@ -1601,7 +1621,7 @@ figcaption { margin-top: 0.5rem; font-size: var(--t-label); color: var(--faint);
 .client-list a:hover { color: var(--ink); }
 /* Six short links read faster in two short columns than in one long one;
    below the breakpoint the width is not there, so they stay a single list. */
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .two-col { columns: 2; column-gap: var(--col-gap); }
   .two-col li { break-inside: avoid; }
 }
@@ -1678,7 +1698,7 @@ figcaption { margin-top: 0.5rem; font-size: var(--t-label); color: var(--faint);
 /* Safari on iOS zooms the page when a focused field is set below 16px, and
    the zoom does not come back — the form ends up half off the screen. 16px
    exactly is the threshold, so the phone gets it and nothing else changes. */
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   .brief input, .brief select, .brief textarea { font-size: 1rem; }
 }
 .brief button[type='submit'] {
@@ -1707,7 +1727,7 @@ figcaption { margin-top: 0.5rem; font-size: var(--t-label); color: var(--faint);
 /* On the desktop the rail carries the address, the city and the copyright at
    all times, so repeating them at the bottom of the main column says nothing
    new. The foot stays for the stack, where there is no rail. */
-@media (min-width: 61rem) { .foot { display: none; } }
+@media (min-width: 59rem) { .foot { display: none; } }
 
 /* A wall the reader calls up on the stage comes in frame by frame from the
    lead: each frame rises a few pixels as it fades in, a beat after the one
@@ -1725,7 +1745,7 @@ figcaption { margin-top: 0.5rem; font-size: var(--t-label); color: var(--faint);
 .tile-in > video.stage-preview.on { opacity: 1; }
 
 @keyframes tile-arrive { from { opacity: 0; transform: translateY(10px); } }
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   html.fx .stage.live .slide.on .tile-in {
     animation: tile-arrive calc(620ms / var(--pace)) var(--ease-out) both;
     animation-delay: calc(var(--i, 0) * 90ms / var(--pace));
@@ -1802,7 +1822,7 @@ html.splash-off .splash {
    air on both sides; the two lines then sit in the middle of the screen with
    a margin rather than against its edges. Anything larger would need a third
    line, and two is the whole idea. */
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   .splash-mark {
     flex-direction: column;
     align-items: center;
@@ -1839,7 +1859,7 @@ html.splash-off .splash {
   text-indent: var(--track-label);
   animation: splash-fade calc(900ms / var(--pace)) var(--ease) calc(1000ms / var(--pace)) both;
 }
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   .splash-role { font-size: 0.5em; }
 }
 @keyframes splash-in {
@@ -1915,7 +1935,7 @@ html.fx :is(.rail, .bar) .rv { transform: translateY(8px); }
 html.fx :is(.rail, .bar) .rv.rv-in { transform: none; }
 /* On a phone blocks only fade: a column that slides under the thumb reads
    as the page moving, not arriving. */
-@media (max-width: 60.99rem) {
+@media (max-width: 58.99rem) {
   html.fx main .rv { transform: none; }
 }
 
@@ -1999,7 +2019,7 @@ html.fx .lf.lf-in .w { opacity: 1; }
 .design-masonry .work:hover .work-cover img { transform: none; }
 
 /* Persistent art wall. Responsive geometry keeps original image proportions. */
-@media (min-width: 61rem) {
+@media (min-width: 59rem) {
   .stage-frame { container-type: size; display: grid; place-items: center; margin-inline: clamp(1.25rem, 2.2vw, 3rem); }
   .home-collage {
     --collage-ratio: var(--ratio2);
