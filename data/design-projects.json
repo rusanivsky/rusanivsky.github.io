@@ -26,8 +26,8 @@
     },
     "execution": false,
     "shortDescription": {
-      "en": "Identity and concert graphics for word&music, a series of chamber concerts in Kyiv: a mark, a typeface drawn for the series and a system that turns every concert into posters, posts, stories and banners. The same system shapes the printed programme and the concert website.",
-      "ua": "Айдентика й концертна графіка word&music, серії камерних концертів у Києві: знак, шрифт, накреслений для серії, і система, що перетворює кожен концерт на афіші, пости, сторіс і банери. На цій системі побудовано й друковану програмку та сайт концертів."
+      "en": "Identity and concert graphics for word&music, a series of chamber concerts in Kyiv: a mark, a typeface drawn for the series and a system that turns every concert into posters, posts, stories and banners. The same system shapes the printed programme, the invitation and the concert website.",
+      "ua": "Айдентика й концертна графіка word&music, серії камерних концертів у Києві: знак, шрифт, накреслений для серії, і система, що перетворює кожен концерт на афіші, пости, сторіс і банери. На цій системі побудовано й друковану програмку, запрошення та сайт концертів."
     },
     "credits": [
       {
@@ -304,6 +304,46 @@
         "caption": {
           "en": "Programme, board and fold in close-up, mockup",
           "ua": "Програмка, картон і згин зблизька, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-invitation-stack",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-invitation-stack.webp",
+        "alt": "Invitation, front, mockup",
+        "caption": {
+          "en": "Invitation, front, mockup",
+          "ua": "Запрошення, лицьова сторона, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-invitation-sides",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-invitation-sides.webp",
+        "alt": "Invitation, front and back, mockup",
+        "caption": {
+          "en": "Invitation, front and back, mockup",
+          "ua": "Запрошення, лице і зворот, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-invitation-envelope",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-invitation-envelope.webp",
+        "alt": "Invitation with an envelope, mockup",
+        "caption": {
+          "en": "Invitation with an envelope, mockup",
+          "ua": "Запрошення з конвертом, мокап"
+        }
+      },
+      {
+        "id": "dg-word-and-music-mockup-invitation-close",
+        "type": "image",
+        "src": "/media/design/cases/word-and-music-mockup-invitation-close.webp",
+        "alt": "Invitation, front in close-up, mockup",
+        "caption": {
+          "en": "Invitation, front in close-up, mockup",
+          "ua": "Запрошення, лицьова сторона зблизька, мокап"
         }
       },
       {
@@ -681,12 +721,12 @@
       {
         "chapter": "mockups",
         "title": {
-          "en": "Posters and programme",
-          "ua": "Афіші та програмка"
+          "en": "Posters, programme and invitation",
+          "ua": "Афіші, програмка й запрошення"
         },
         "body": {
-          "en": "Mockups of the A2 posters in the street and on a wall, and of the printed programme for New Year Fantasy: an A4 sheet of heavy board folded once.",
-          "ua": "Мокапи афіш A2 на вулиці й на стіні та друкованої програмки «Новорічної Фантазії»: аркуш A4 щільного картону з одним згином."
+          "en": "Mockups of the A2 posters in the street and on a wall, of the printed programme for New Year Fantasy, an A4 sheet of heavy board folded once, and of the invitation to the same concert, a 105 × 140 mm card.",
+          "ua": "Мокапи афіш A2 на вулиці й на стіні, друкованої програмки «Новорічної Фантазії» — аркуша A4 щільного картону з одним згином — і запрошення на цей концерт, картки 105 × 140 мм."
         },
         "groups": [
           {
@@ -708,6 +748,20 @@
             "media": [
               "dg-word-and-music-mockup-programme-open",
               "dg-word-and-music-mockup-programme-fold"
+            ]
+          },
+          {
+            "layout": "pair",
+            "media": [
+              "dg-word-and-music-mockup-invitation-stack",
+              "dg-word-and-music-mockup-invitation-sides"
+            ]
+          },
+          {
+            "layout": "pair",
+            "media": [
+              "dg-word-and-music-mockup-invitation-envelope",
+              "dg-word-and-music-mockup-invitation-close"
             ]
           }
         ]

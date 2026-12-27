@@ -27,9 +27,9 @@ chapters with `<h2>` headings in this order, each chapter a `<section>` with
 `data-chapter` set to: `mark`, `typeface`, `system`, `in-use`,
 `second-event`, `mockups`, `website`. Headings EN: "Mark", "Tembrava Display", "System",
 "One concert, every format", "Vivre, Aimer, Rêver…",
-"Posters and programme", "Website"; UA: "Знак",
+"Posters, programme and invitation", "Website"; UA: "Знак",
 "Tembrava Display", "Система", "Один концерт — усі формати",
-"Vivre, Aimer, Rêver…", "Афіші та програмка", "Сайт". The project head keeps title `word&music`, the
+"Vivre, Aimer, Rêver…", "Афіші, програмка й запрошення", "Сайт". The project head keeps title `word&music`, the
 client and the role as today.
 
 **AC2. Marks.** The `mark` chapter shows the three marks — word&music,
@@ -104,7 +104,8 @@ labels, no pill buttons.
 the "On the Wings of Love" (24.10.2026) poster on a citylight and eight A2
 posters of the October–December 2026 concerts on a wall, the two pictures at
 one height, then four views of the
-"New Year Fantasy" programme (stack, back and front, open, fold). Every
+"New Year Fantasy" programme (stack, back and front, open, fold) and four of
+its 105 × 140 mm invitation (stack, front and back, envelope, close-up). Every
 caption and alt text calls the picture a mockup: the street scenes are
 generated, not photographs of installed posters.
 
@@ -114,7 +115,7 @@ the "New Year Fantasy" page on an iPhone 18 Pro Max. The screens hold real
 captures of the live site; caption and alt text call the pictures mockups.
 
 **AC13. Introduction.** The project introduction names everything the page
-shows: mark, typeface, posters, posts, stories, banners, programme, website.
+shows: mark, typeface, posters, posts, stories, banners, programme, invitation, website.
 
 ## Data model
 
@@ -123,6 +124,10 @@ shows: mark, typeface, posters, posts, stories, banners, programme, website.
 `data/wordmusic-marks.json`. Palettes and specimen text: inside `story`.
 
 ## Review log
+
+- 27 December 2026: owner asked to add the invitations as examples. The
+  `mockups` chapter gains two pairs with the "New Year Fantasy" invitation
+  and names it in the heading and text (AC1, AC11, AC13).
 
 - 26 December 2026: owner chose a soft cotton paper grain for the programme
   mockups. The four programme pictures and the programme stack on the case
