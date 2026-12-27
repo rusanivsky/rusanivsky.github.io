@@ -16,8 +16,8 @@ const SLUG = 'wordmusic-design';
 const PAGES = { en: `work/${SLUG}/index.html`, ua: `ua/work/${SLUG}/index.html` };
 const CHAPTERS = ['mark', 'typeface', 'system', 'in-use', 'second-event', 'mockups', 'website'];
 const HEADINGS = {
-  en: ['Mark', 'Tembrava Display', 'System', 'One concert, every format', 'Vivre, Aimer, Rêver…', 'Posters and programme', 'Website'],
-  ua: ['Знак', 'Tembrava Display', 'Система', 'Один концерт — усі формати', 'Vivre, Aimer, Rêver…', 'Афіші та програмка', 'Сайт'],
+  en: ['Mark', 'Tembrava Display', 'System', 'One concert, every format', 'Vivre, Aimer, Rêver…', 'Posters, programme and invitation', 'Website'],
+  ua: ['Знак', 'Tembrava Display', 'Система', 'Один концерт — усі формати', 'Vivre, Aimer, Rêver…', 'Афіші, програмка й запрошення', 'Сайт'],
 };
 const LICENSE = { en: '/tembrava/license/', ua: '/ua/tembrava/license/' };
 const privateSource = /(?:file:\/\/|\/Users\/|\/private\/|\/Volumes\/|fsprivate|KR\/Production\/|GoogleDrive|My Drive|drive\.google\.com|work\/source\/)/i;
@@ -452,11 +452,11 @@ test('word&music case — system story (docs/wordmusic-case.md)', async t => {
     }
   });
 
-  await t.test('AC11: mockups — citylight, poster wall and four programme views; winter bus stop withdrawn', () => {
+  await t.test('AC11: mockups — citylight, poster wall, four programme and four invitation views; winter bus stop withdrawn', () => {
     for (const lang of ['en', 'ua']) {
       const imgs = imagesIn(page(lang).chapter('mockups'));
       const names = imgs.map(i => i.attrs.src.replace('/media/design/cases/word-and-music-mockup-', '').replace('.webp', ''));
-      assert.deepEqual(names, ['poster-autumn', 'poster-wall', 'programme-stack', 'programme-covers', 'programme-open', 'programme-fold'], `${lang}: mockup order`);
+      assert.deepEqual(names, ['poster-autumn', 'poster-wall', 'programme-stack', 'programme-covers', 'programme-open', 'programme-fold', 'invitation-stack', 'invitation-sides', 'invitation-envelope', 'invitation-close'], `${lang}: mockup order`);
       for (const img of imgs) assert.match(img.attrs.alt || '', lang === 'ua' ? /мокап/i : /mockup/i, `${lang}: named as a mockup`);
     }
     for (const path of ['data/design-projects.json', 'data/media-ladder.json', 'data/media-sizes.json']) assert.ok(!read(path).includes('mockup-poster-winter'), `${path}: no withdrawn mockup`);
@@ -474,8 +474,8 @@ test('word&music case — system story (docs/wordmusic-case.md)', async t => {
 
   await t.test('AC13: the introduction names everything the page shows', () => {
     for (const [lang, words] of Object.entries({
-      en: [/mark/i, /typeface/i, /posters/i, /posts/i, /stories/i, /banners/i, /programme/i, /website/i],
-      ua: [/знак/i, /шрифт/i, /афіш/i, /пост/i, /сторіс/i, /банер/i, /програмк/i, /сайт/i],
+      en: [/mark/i, /typeface/i, /posters/i, /posts/i, /stories/i, /banners/i, /programme/i, /invitation/i, /website/i],
+      ua: [/знак/i, /шрифт/i, /афіш/i, /пост/i, /сторіс/i, /банер/i, /програмк/i, /запрошен/i, /сайт/i],
     })) for (const w of words) assert.match(project().shortDescription[lang], w, `${lang}: introduction`);
   });
 
