@@ -640,6 +640,23 @@ ul, ol { list-style: none; }
   gap: 0.7rem;
 }
 
+/* A short window (an unfolded phone lying down) cannot hold the rail at its
+   full spacing, and the links that did not fit were hidden in a scroller
+   nothing points to. The rail closes up so every link stays in view. */
+@media (min-width: 59rem) and (max-height: 42rem) {
+  .rail { padding-top: 1.2rem; padding-bottom: 0.9rem; }
+  .rail .wordmark { line-height: 1.15; }
+  .rail-mid { margin-top: 0.9rem; }
+  .rail-nav a, .rail-foot > a { line-height: 1.7; }
+  .rail :is(.rail-nav a, .rail-foot > a[href$='/rates/'])::before { top: 0.85em; }
+  .rail-nav + .rail-nav { margin-top: 0.5rem; padding-top: 0.5rem; }
+  .rail-foot { padding-top: 0.5rem; }
+  .rail .lang { margin-top: 0.5rem; padding-top: 0.5rem; }
+  .rail .rail-legal { margin-top: 0.3rem; }
+  .rail .theme-modes { margin-top: 0.3rem; }
+  .rail .rail-meta { margin-top: 0.4rem; }
+}
+
 /* ---------- Mobile bar, menu button and sheet ---------- */
 /* The bar on a phone runs the full width with a hairline under it and the
    name centred. At the top of the page it has no ground of its own; once
