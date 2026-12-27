@@ -466,9 +466,9 @@ function metaBits(p, esc) {
 /* Ширина сітки на великому екрані — це вікно мінус бічна панель (14.5rem)
    і два поля (по 3rem у верхній межі clamp). 328px — саме ця сума, і вона
    стоїть у `sizes` числом, бо `sizes` читається до каскаду і змінних CSS
-   не бачить. Нижче 61rem панелі немає, лишаються самі поля. */
+   не бачить. Нижче 59rem панелі немає, лишаються самі поля. */
 const GRID = '100vw - 328px';
-const sizesFor = (n) => `(min-width: 61rem) calc((${GRID}) * ${n} / 12), 100vw`;
+const sizesFor = (n) => `(min-width: 59rem) calc((${GRID}) * ${n} / 12), 100vw`;
 /* Плитка на сцені головної — не частка сітки. Сцена займає 8 колонок із
    12 (плюс пів проміжку й поле праворуч, мінус 2.5rem відступу слайда з
    кожного боку — разом ≈ −32px), а стіна кадрів росте, доки не впреться
@@ -478,9 +478,9 @@ const sizesFor = (n) => `(min-width: 61rem) calc((${GRID}) * ${n} / 12), 100vw`;
    ширину в півтора-три рази більшу, ніж плитка має насправді, — і він
    тягнув 960-піксельний файл туди, де вистачає 480. */
 const stageSizes = (wall, cols, solo) =>
-  `(min-width: 61rem) calc(min((${GRID}) * 2 / 3 - 32px, (100vh - 80px) * ${wall.toFixed(3)})${solo ? ` * ${solo}` : ''} / ${cols}), 100vw`;
+  `(min-width: 59rem) calc(min((${GRID}) * 2 / 3 - 32px, (100vh - 80px) * ${wall.toFixed(3)})${solo ? ` * ${solo}` : ''} / ${cols}), 100vw`;
 // A conservative half-page estimate until the runtime knows each tile's width.
-const collageSizes = `(min-width: 61rem) calc((${GRID}) / 2), (min-width: 46rem) 50vw, 100vw`;
+const collageSizes = `(min-width: 59rem) calc((${GRID}) / 2), (min-width: 46rem) 50vw, 100vw`;
 
 /* Скільки пікселів справді треба, вирішує браузер: ми лише кажемо, які
    файли є (srcset) і яку частину екрана картинка займе (sizes). Без sizes
@@ -504,8 +504,8 @@ function img(src, alt, { lazy = true, eager = false, sizes = '100vw', skip = '',
    `load`. Тому на «чужому» екрані таке зображення отримує порожній гіф
    через <picture>, і запиту немає зовсім. */
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-const PHONE = '(max-width: 60.99rem)';
-const DESK = '(min-width: 61rem)';
+const PHONE = '(max-width: 58.99rem)';
+const DESK = '(min-width: 59rem)';
 
 /* A cover that is not 16:9 gets cropped to the band. Where the crop sits is
    a property of the picture — a title in the lower third, a motif in the
@@ -811,7 +811,7 @@ const featured = projects
    16:9 preview, each frame whole, scrolled sideways; the row keeps the rhythm
    of the list and a photograph is no longer cut to a band. Video and design
    keep the single 16:9 cover. */
-const stripSizes = (ratio) => `(min-width: 61rem) 1px, calc((100vw - 2.5rem) * 0.5625 * ${ratio.toFixed(3)})`;
+const stripSizes = (ratio) => `(min-width: 59rem) 1px, calc((100vw - 2.5rem) * 0.5625 * ${ratio.toFixed(3)})`;
 
 function rowPreview(p, i) {
   if (p.disciplines[0] !== 'photography') {
@@ -901,7 +901,7 @@ function homeCollage() {
   const tiles = items.map((item, i) => {
     const expandedOnly = i === 7 || (i >= 8 && i !== 12);
     const skip = i >= 14 ? '(max-width: 89.99rem)' : expandedOnly ? '(max-width: 79.99rem)' : PHONE;
-    return `<a class="collage-tile${i === 7 ? ' expanded-video' : i === 12 ? ' compact-photo' : ''}" href="${href(workPath(item.p))}" tabindex="-1" style="${vars[i].join(';')}"${item.clip ? ` data-preview="${item.clip}"${i === 7 ? ' data-preview-min-width="80rem"' : ''}` : ''}>${img(item.src, item.alt, { lazy: false, eager: i === 0, sizes: '(min-width: 90rem) 17vw, (min-width: 80rem) 24vw, (min-width: 61rem) 28vw, 1px', skip })}</a>`;
+    return `<a class="collage-tile${i === 7 ? ' expanded-video' : i === 12 ? ' compact-photo' : ''}" href="${href(workPath(item.p))}" tabindex="-1" style="${vars[i].join(';')}"${item.clip ? ` data-preview="${item.clip}"${i === 7 ? ' data-preview-min-width="80rem"' : ''}` : ''}>${img(item.src, item.alt, { lazy: false, eager: i === 0, sizes: '(min-width: 90rem) 17vw, (min-width: 80rem) 24vw, (min-width: 59rem) 28vw, 1px', skip })}</a>`;
   }).join('\n');
   return `<div class="home-collage" style="${ratios.join(';')}">${tiles}</div>`;
 }
@@ -1078,11 +1078,11 @@ function storyFrame(m, sizes) {
 }
 
 const GROUP_SIZES = {
-  formats: '(min-width: 61rem) calc((100vw - 18rem) / 2), 100vw',
-  wide: '(min-width: 61rem) calc(100vw - 18rem), 100vw',
-  strip: '(min-width: 61rem) calc((100vw - 18rem) / 4), 50vw',
-  pair: '(min-width: 61rem) calc((100vw - 18rem) / 2), 100vw',
-  mixed: '(min-width: 61rem) calc((100vw - 18rem) * .61), 100vw',
+  formats: '(min-width: 59rem) calc((100vw - 18rem) / 2), 100vw',
+  wide: '(min-width: 59rem) calc(100vw - 18rem), 100vw',
+  strip: '(min-width: 59rem) calc((100vw - 18rem) / 4), 50vw',
+  pair: '(min-width: 59rem) calc((100vw - 18rem) / 2), 100vw',
+  mixed: '(min-width: 59rem) calc((100vw - 18rem) * .61), 100vw',
 };
 
 function storyChapter(p, c) {
@@ -1167,7 +1167,7 @@ ${p.slug === 'reels' ? '' : `      <p class="vid-title">${esc(v.title)}</p>`}
     sequence = p.media.map((m, i) => `<section class="design-chapter col-full">
       ${m.title ? `<div class="design-chapter-head"><h2 class="t-title">${esc(L(m.title))}</h2>${m.body ? t(m.body, 'design-chapter-copy', 'p') : ''}</div>` : ''}
       <figure class="design-figure">
-        <div class="design-frame">${img(m.src, L(m.caption) || m.alt, { eager: i === 0, sizes: '(min-width: 61rem) calc(100vw - 18rem), 100vw' })}</div>
+        <div class="design-frame">${img(m.src, L(m.caption) || m.alt, { eager: i === 0, sizes: '(min-width: 59rem) calc(100vw - 18rem), 100vw' })}</div>
         ${m.caption ? t(m.caption, 'design-caption', 'figcaption') : ''}
       </figure>
     </section>`).join('\n');
@@ -1311,8 +1311,8 @@ function infoPage() {
   <div class="about-figure">
     <figure class="portrait">
       <picture>
-        <source type="image/avif" srcset="/media/portrait/photo-640.avif 640w, /media/portrait/photo-768.avif 768w" sizes="(min-width: 61rem) 20.4rem, (min-width: 34rem) 22.1rem, 92vw">
-        <source type="image/webp" srcset="/media/portrait/photo-640.webp 640w, /media/portrait/photo-768.webp 768w" sizes="(min-width: 61rem) 20.4rem, (min-width: 34rem) 22.1rem, 92vw">
+        <source type="image/avif" srcset="/media/portrait/photo-640.avif 640w, /media/portrait/photo-768.avif 768w" sizes="(min-width: 59rem) 20.4rem, (min-width: 34rem) 22.1rem, 92vw">
+        <source type="image/webp" srcset="/media/portrait/photo-640.webp 640w, /media/portrait/photo-768.webp 768w" sizes="(min-width: 59rem) 20.4rem, (min-width: 34rem) 22.1rem, 92vw">
         <img src="/media/portrait/photo-768.webp" width="768" height="960" alt="${attr(L(PORTRAIT_ALT))}" fetchpriority="high" loading="eager" decoding="async">
       </picture>
     </figure>

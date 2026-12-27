@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 var root = document.documentElement;
-var mobile = matchMedia('(max-width: 60.99rem)').matches;
+var mobile = matchMedia('(max-width: 58.99rem)').matches;
 if (location.search.indexOf('grid') > -1) root.setAttribute('data-grid', '');
 document.addEventListener('keydown', function (e) {
 if (e.key !== 'g' && e.key !== 'G') return;
@@ -217,7 +217,7 @@ if (e.key === 'Escape') closeDrawer();
 var bar = document.querySelector('.bar');
 if (bar) {
 var BAR_TOP = 320, BAR_HIDE = 64, BAR_SHOW = 24;
-var barMobile = window.matchMedia('(max-width: 60.99rem)');
+var barMobile = window.matchMedia('(max-width: 58.99rem)');
 var lastY = Math.max(0, window.scrollY);
 var direction = 0;
 var travel = 0;
@@ -261,7 +261,7 @@ updateBar();
 }
 var stage = document.getElementById('stage');
 if (stage) {
-var collageDesktop = matchMedia('(min-width: 61rem)');
+var collageDesktop = matchMedia('(min-width: 59rem)');
 var collageExpanded = matchMedia('(min-width: 80rem)');
 var collageReduced = matchMedia('(prefers-reduced-motion: reduce)');
 var collageConnection = navigator.connection;
@@ -469,7 +469,7 @@ btn.hidden = true;
 externalChanged();
 }
 var serverPlayers = [];
-var videoHover = matchMedia('(min-width: 61rem) and (hover: hover) and (pointer: fine)');
+var videoHover = matchMedia('(min-width: 59rem) and (hover: hover) and (pointer: fine)');
 var videoUa = document.documentElement.lang === 'uk';
 var videoWords = videoUa
 ? { play: 'Відтворити', pause: 'Пауза', unmute: 'Увімкнути звук', mute: 'Вимкнути звук', loading: 'Завантаження…', blocked: 'Натисніть відтворення', error: 'Не вдалося завантажити відео' }

@@ -48,7 +48,7 @@ User report: video start-up felt chaotic — several server films played at once
 - Gate: `tests/video-focus.test.mjs` (V1–V5, written first, RED on 5 of 7 before the change) plus the existing 8 runtime regressions; real Chrome on the kmbs page (one film at a time, sound carried, mobile and desktop) and on `/video/` (YouTube pauses the server film, scrolling YouTube away resumes it).
 
 ## Desktop hover playback (2026-10-06)
-- H1: on desktop layouts (at least 61rem) with a fine pointer and hover support,
+- H1: on desktop layouts (at least 59rem) with a fine pointer and hover support,
   a visible server film starts automatically only while its player or toolbar
   is hovered. Enter starts/resumes; leave pauses without resetting its time.
 - H2: scrolling or returning to a tab alone cannot start a desktop film. The

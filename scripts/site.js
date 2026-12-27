@@ -9,7 +9,7 @@
   'use strict';
 
   var root = document.documentElement;
-  var mobile = matchMedia('(max-width: 60.99rem)').matches;
+  var mobile = matchMedia('(max-width: 58.99rem)').matches;
 
   /* ---------- Grid overlay ----------
      Append ?grid to any URL, or press G, to draw the twelve columns over the
@@ -289,7 +289,7 @@
   var bar = document.querySelector('.bar');
   if (bar) {
     var BAR_TOP = 320, BAR_HIDE = 64, BAR_SHOW = 24;
-    var barMobile = window.matchMedia('(max-width: 60.99rem)');
+    var barMobile = window.matchMedia('(max-width: 58.99rem)');
     var lastY = Math.max(0, window.scrollY);
     var direction = 0;
     var travel = 0;
@@ -336,7 +336,7 @@
      The collage stays put. Only compact local video previews animate. */
   var stage = document.getElementById('stage');
   if (stage) {
-    var collageDesktop = matchMedia('(min-width: 61rem)');
+    var collageDesktop = matchMedia('(min-width: 59rem)');
     var collageExpanded = matchMedia('(min-width: 80rem)');
     var collageReduced = matchMedia('(prefers-reduced-motion: reduce)');
     var collageConnection = navigator.connection;
@@ -587,7 +587,7 @@
      playback; visibility only permits it. Touch never starts a film by
      scrolling. Media events govern controls and the poster fallback. */
   var serverPlayers = [];
-  var videoHover = matchMedia('(min-width: 61rem) and (hover: hover) and (pointer: fine)');
+  var videoHover = matchMedia('(min-width: 59rem) and (hover: hover) and (pointer: fine)');
   var videoUa = document.documentElement.lang === 'uk';
   var videoWords = videoUa
     ? { play: 'Відтворити', pause: 'Пауза', unmute: 'Увімкнути звук', mute: 'Вимкнути звук', loading: 'Завантаження…', blocked: 'Натисніть відтворення', error: 'Не вдалося завантажити відео' }
