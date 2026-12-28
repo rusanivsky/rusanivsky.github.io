@@ -1290,8 +1290,8 @@ function ratesPage() {
 
 const ABOUT = [
   {
-    en: 'I edit videos. I design and typeset books. I photograph people and events. I work on interviews, YouTube series and social-media videos; I create publications and printed materials. I also keep a street-photography series about the city, spontaneous scenes and landscapes. I work remotely.',
-    ua: 'Монтую відео. Проєктую й верстаю книжки. Знімаю людей і події. Працюю з інтерв’ю, YouTube-серіями й роликами для соцмереж; створюю видання та поліграфічну продукцію. Також веду серію вуличних світлин — про місто, випадкові сцени і краєвиди. Працюю дистанційно.',
+    en: 'I currently work in video editing and graphic design, and take commissions in both. I am also an experienced photographer and videographer. I work remotely.',
+    ua: 'Зараз займаюся відеомонтажем і графічним дизайном та беру замовлення в цих напрямках. Також маю досвід фото- й відеозйомки. Працюю дистанційно.',
   },
 ];
 
