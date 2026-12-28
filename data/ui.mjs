@@ -75,7 +75,7 @@ export const UI = {
     en: 'This form composes an email, which needs JavaScript. Without it, write to the address above.',
     ua: 'Ця форма складає лист, і для цього потрібен JavaScript. Без нього напишіть на адресу вище.',
   },
-  moreThanOne: { en: 'More than one', ua: 'Кілька одразу' },
+  videoEditing: { en: 'Video editing', ua: 'Відеомонтаж' },
   graphicDesign: { en: 'Graphic design', ua: 'Графічний дизайн' },
 
   theSequence: { en: 'The sequence', ua: 'Послідовність' },
