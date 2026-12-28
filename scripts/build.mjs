@@ -827,8 +827,8 @@ function rowPreview(p, i) {
 }
 
 const STANDFIRST = {
-  en: 'Kyrylo Rusanivsky works in Kyiv across three practices — photography, video and graphic design — and keeps a street-photography series of his own. Selected projects below.',
-  ua: 'Кирило Русанівський працює в Києві у трьох практиках — фотографія, відео і графічний дизайн — і веде власну серію вуличних світлин. Нижче — обрані проєкти.',
+  en: 'Kyrylo Rusanivsky works in Kyiv across three practices — photography, video and graphic design — and keeps a street-photography series of his own. Currently taking commissions for video editing and graphic design. Selected projects below.',
+  ua: 'Кирило Русанівський працює в Києві у трьох практиках — фотографія, відео і графічний дизайн — і веде власну серію вуличних світлин. Зараз приймає замовлення на відеомонтаж і графічний дизайн. Нижче — обрані проєкти.',
 };
 
 /* Three responsive art-wall compositions share the same media nodes.
