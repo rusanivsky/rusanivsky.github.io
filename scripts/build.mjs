@@ -1290,8 +1290,8 @@ function ratesPage() {
 
 const ABOUT = [
   {
-    en: 'I currently work in video editing and graphic design, and take commissions in both. I am also an experienced photographer and videographer. I work remotely.',
-    ua: 'Зараз займаюся відеомонтажем і графічним дизайном та беру замовлення в цих напрямках. Також маю досвід фото- й відеозйомки. Працюю дистанційно.',
+    en: 'I currently work in video editing and graphic design, and take commissions in both: I edit interviews, YouTube series and social-media videos, design and typeset books, and create publications and printed materials. I am also an experienced photographer and videographer: I photograph people and events, and keep a street-photography series about the city, spontaneous scenes and landscapes. I work remotely.',
+    ua: 'Зараз займаюся відеомонтажем і графічним дизайном та беру замовлення в цих напрямках: монтую інтерв’ю, YouTube-серії й ролики для соцмереж, проєктую й верстаю книжки, створюю видання та поліграфічну продукцію. Також маю досвід фото- й відеозйомки: знімаю людей і події, веду серію вуличних світлин — про місто, випадкові сцени і краєвиди. Працюю дистанційно.',
   },
 ];
 
