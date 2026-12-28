@@ -1395,10 +1395,8 @@ function enquiriesPage() {
       <label for="b-disc">${ui('discipline')}</label>
       <span class="brief-select">
         <select id="b-disc" name="Discipline">
-          <option>${ui('video')}</option>
-          <option>${ui('photography')}</option>
+          <option>${ui('videoEditing')}</option>
           <option>${ui('graphicDesign')}</option>
-          <option>${ui('moreThanOne')}</option>
         </select>
       </span>
       <label for="b-dead">${ui('deadline')}</label>
